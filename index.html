@@ -2,614 +2,684 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المرجع الشامل في الذكاء الاصطناعي | AI Master Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحدي الذكاء الاصطناعي | AI Gamified Quiz</title>
     <style>
         :root {
-            --primary: #4338ca;
-            --primary-light: #6366f1;
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
             --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
-            --bg: #f8fafc;
-            --card: #ffffff;
             --text: #1e293b;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
         }
 
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
 
         body {
-            background: var(--bg);
-            color: var(--text);
             margin: 0;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            overflow: hidden; /* لمنع التمرير مع الخلفية المتحركة */
+            color: var(--text);
         }
 
-        .app-container {
+        /* Animated Background Particles */
+        .bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 900px;
-            background: var(--card);
-            border-radius: 24px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            height: 100%;
             overflow: hidden;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Container */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 95%;
+            max-width: 850px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             display: flex;
             flex-direction: column;
-            min-height: 650px;
-            position: relative;
-            border: 1px solid #e2e8f0;
+            height: 90vh;
+            max-height: 850px;
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
 
         /* Screens */
         .screen {
             flex: 1;
-            padding: 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding: 30px;
             text-align: center;
-            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            width: 100%;
+            opacity: 1;
+            transition: opacity 0.4s ease-in-out;
         }
-        
-        .hidden { display: none !important; }
+        .hidden { display: none !important; opacity: 0; }
 
         /* Typography */
-        h1 { color: var(--primary); margin-bottom: 10px; font-size: 2rem; }
-        p { color: #64748b; font-size: 1.1rem; max-width: 600px; line-height: 1.6; }
-        .badge {
-            background: #e0e7ff;
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 15px;
+        h1 { 
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
         }
+        p { color: #64748b; font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; }
 
         /* Controls */
         .btn {
-            background: var(--primary);
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
             color: white;
             border: none;
-            padding: 16px 40px;
-            border-radius: 12px;
+            padding: 15px 40px;
+            border-radius: 15px;
             font-size: 1.2rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 6px rgba(67, 56, 202, 0.2);
-            margin-top: 20px;
-        }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(67, 56, 202, 0.3); }
-        .btn:active { transform: translateY(0); }
-        .btn:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        .slider-container {
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
             width: 100%;
-            max-width: 500px;
-            background: #f1f5f9;
-            padding: 25px;
-            border-radius: 16px;
-            margin: 30px 0;
+            max-width: 300px;
         }
-        input[type=range] { width: 100%; cursor: pointer; height: 6px; background: #cbd5e1; border-radius: 5px; -webkit-appearance: none; }
-        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6); }
+        .btn:active { transform: scale(0.98); }
 
-        /* Quiz Layout */
-        .header-bar {
+        /* Circular Timer */
+        .timer-circle {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 360deg, #e2e8f0 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background 1s linear;
+        }
+        .timer-inner {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        .pulse-timer { animation: pulse-red 1s infinite; }
+        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+
+        /* Quiz Header */
+        .hud {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 30px;
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 25px;
+            background: rgba(255,255,255,0.5);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
         }
-        .stat-item { font-weight: bold; color: #475569; display: flex; align-items: center; gap: 8px; }
-        .stat-value { color: var(--primary); font-size: 1.2rem; }
-
-        .question-area { width: 100%; padding: 20px; text-align: right; }
-        .question-text { font-size: 1.4rem; font-weight: bold; color: var(--text); margin-bottom: 25px; line-height: 1.5; }
-
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        @media (max-width: 768px) { .options-grid { grid-template-columns: 1fr; } }
-
-        .option-card {
-            background: white;
-            border: 2px solid #e2e8f0;
-            padding: 18px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 1.05rem;
-            position: relative;
+        .score-box { text-align: right; }
+        .score-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+        .score-label { font-size: 0.8rem; color: #64748b; }
+        
+        .streak-bar {
             display: flex;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-weight: 500;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--warning);
+            font-weight: bold;
         }
-        .option-card:hover:not(.disabled) { border-color: var(--primary-light); background: #eef2ff; }
-        .option-card.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
-        .option-card.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
-        .option-card.disabled { pointer-events: none; opacity: 0.7; }
-        .option-card.hidden-opt { opacity: 0.1; pointer-events: none; }
 
         /* Power-ups */
-        .powerups-bar {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
+        .powerups { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
         .pu-btn {
-            background: #f1f5f9;
+            background: white;
             border: 2px solid #e2e8f0;
-            padding: 8px 16px;
-            border-radius: 8px;
+            border-radius: 12px;
+            padding: 8px 12px;
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: #64748b;
-            transition: all 0.2s;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
+            font-weight: bold;
+            color: #475569;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
         }
-        .pu-btn:hover:not(:disabled) { background: #e2e8f0; color: var(--primary); border-color: var(--primary); }
-        .pu-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .pu-badge { background: var(--primary); color: white; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; }
+        .pu-btn:hover:not(:disabled) { border-color: var(--secondary); color: var(--secondary); background: #fdf4ff; }
+        .pu-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); }
+        .pu-count { background: var(--secondary); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
 
-        /* Feedback */
-        .feedback-box {
-            margin-top: 25px;
+        /* Question Card */
+        .q-area { width: 100%; flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 0 10px; }
+        .badge-cat { background: #dbeafe; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; align-self: flex-end; margin-bottom: 10px; }
+        .q-text { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 25px; line-height: 1.5; text-align: right; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; margin-bottom: 20px; }
+        @media (max-width: 650px) { .options-grid { grid-template-columns: 1fr; } }
+
+        .opt-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60px;
+        }
+        .opt-card:hover:not(.disabled) { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1); }
+        .opt-card.correct { background: #d1fae5 !important; border-color: var(--success) !important; color: #065f46; }
+        .opt-card.wrong { background: #fee2e2 !important; border-color: var(--danger) !important; color: #991b1b; animation: shake 0.5s; }
+        .opt-card.disabled { pointer-events: none; opacity: 0.8; }
+        .opt-card.hidden-opt { opacity: 0.2; pointer-events: none; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+        /* Feedback & Badges */
+        .feedback-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
             padding: 20px;
-            border-radius: 12px;
-            background: #f8fafc;
-            border-right: 5px solid;
+            border-top: 4px solid var(--primary);
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 10;
             text-align: right;
-            display: none;
-            animation: slideIn 0.3s ease;
         }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .feedback-overlay.show { transform: translateY(0); }
 
-        /* Timer Bar */
-        .timer-container { width: 100%; height: 6px; background: #e2e8f0; position: absolute; top: 0; left: 0; }
-        .timer-bar { height: 100%; background: var(--primary); width: 100%; transition: width 1s linear; }
+        .badges-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+        .badge-item { background: white; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; width: 80px; display: flex; flex-direction: column; align-items: center; opacity: 0.5; filter: grayscale(1); transition: 0.3s; }
+        .badge-item.unlocked { opacity: 1; filter: grayscale(0); border-color: var(--warning); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); transform: scale(1.1); }
+        .badge-icon { font-size: 2rem; margin-bottom: 5px; }
+        .badge-name { font-size: 0.7rem; font-weight: bold; }
+
+        /* Effects */
+        .particle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+        /* Slider */
+        .slider-cont { width: 100%; max-width: 400px; background: rgba(255,255,255,0.5); padding: 15px; border-radius: 15px; margin: 20px 0; }
+        input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
     </style>
 </head>
 <body>
 
+<div class="bg-particles" id="bg-particles"></div>
+
 <div class="app-container">
-    
-    <div id="timer-cont" class="timer-container hidden"><div id="timer-bar" class="timer-bar"></div></div>
+    <canvas id="fireworks" class="particle-canvas"></canvas>
 
     <div id="screen-start" class="screen">
-        <div style="font-size: 4rem; margin-bottom: 15px;">🧠</div>
-        <h1>موسوعة الذكاء الاصطناعي</h1>
-        <p>الاختبار الشامل: جميع أسئلة المنهج والواجبات (230+ سؤال) مع نظام خلط متطور ووسائل مساعدة.</p>
+        <div style="font-size: 4rem; margin-bottom: 10px; animation: float 3s infinite ease-in-out;">🚀</div>
+        <h1>المرجع الشامل للذكاء الاصطناعي</h1>
+        <p>تحدي شامل يغطي 190+ سؤال من المنهج والواجبات.<br>استخدم وسائل المساعدة، حافظ على سلسلة الإجابات، واجمع الأوسمة!</p>
         
-        <div class="slider-container">
-            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;">
-                <span>عدد الأسئلة: <span id="q-count-val" style="color:var(--primary); font-size:1.3rem;">20</span></span>
-                <span style="font-size:0.9rem; color:#94a3b8;">من أصل <span id="total-db-count">230</span></span>
+        <div class="slider-cont">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;">
+                <span>عدد الأسئلة: <span id="val-q" style="color:var(--primary)">20</span></span>
+                <span style="font-size:0.8rem">الكل (<span id="total-db">0</span>)</span>
             </div>
-            <input type="range" id="q-slider" min="5" value="20">
-            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b; margin-top:8px;">
-                <span>5 أسئلة</span>
-                <span>الكل</span>
-            </div>
+            <input type="range" id="range-q" min="5" value="20">
         </div>
 
-        <button onclick="quizApp.start()" class="btn">ابدأ التحدي 🚀</button>
+        <div style="display:flex; gap:10px; width:100%; max-width:300px;">
+            <button onclick="app.setDifficulty('easy')" class="btn" style="background:#10b981; margin-top:5px; padding:10px;">سهل</button>
+            <button onclick="app.setDifficulty('hard')" class="btn" style="background:#ef4444; margin-top:5px; padding:10px;">صعب</button>
+        </div>
+        <p style="font-size:0.8rem; margin-top:10px; opacity:0.8;">الصعب: 15 ثانية | السهل: 45 ثانية</p>
     </div>
 
     <div id="screen-quiz" class="screen hidden" style="padding:0; justify-content:flex-start;">
-        <div class="header-bar">
-            <div class="stat-item">⭐ <span id="score" class="stat-value">0</span></div>
-            <div class="stat-item">⏱️ <span id="timer-text" class="stat-value">30</span></div>
-            <div class="stat-item">📝 <span id="progress" class="stat-value">1/20</span></div>
+        <div class="hud">
+            <div class="timer-circle" id="timer-ui">
+                <div class="timer-inner" id="timer-txt">30</div>
+            </div>
+            <div style="text-align:center;">
+                <div class="streak-bar">🔥 <span id="streak-txt">0</span></div>
+                <div style="font-size:0.8rem; color:#94a3b8;">Streak</div>
+            </div>
+            <div class="score-box">
+                <div class="score-val" id="score-txt">0</div>
+                <div class="score-label">النقاط</div>
+            </div>
         </div>
 
-        <div class="question-area">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                <span id="q-category" class="badge">عام</span>
-                <div class="powerups-bar">
-                    <button id="pu-5050" class="pu-btn" onclick="quizApp.usePowerUp('5050')">
-                        <span>50:50</span> <span class="pu-badge" id="count-5050">2</span>
+        <div class="q-area">
+            <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+                <div class="powerups">
+                    <button id="pu-5050" class="pu-btn" onclick="app.usePowerUp('5050')">
+                        <span>⚖️ 50:50</span> <div class="pu-count" id="c-5050">2</div>
                     </button>
-                    <button id="pu-time" class="pu-btn" onclick="quizApp.usePowerUp('time')">
-                        <span>⏳ تجميد</span> <span class="pu-badge" id="count-time">2</span>
+                    <button id="pu-time" class="pu-btn" onclick="app.usePowerUp('time')">
+                        <span>⏳ +وقت</span> <div class="pu-count" id="c-time">2</div>
                     </button>
-                    <button id="pu-skip" class="pu-btn" onclick="quizApp.usePowerUp('skip')">
-                        <span>⏭️ تخطي</span> <span class="pu-badge" id="count-skip">2</span>
+                    <button id="pu-skip" class="pu-btn" onclick="app.usePowerUp('skip')">
+                        <span>⏭️ تخطي</span> <div class="pu-count" id="c-skip">2</div>
                     </button>
                 </div>
+                <span class="badge-cat" id="cat-txt">عام</span>
             </div>
 
-            <div id="q-text" class="question-text">نص السؤال يظهر هنا...</div>
-            
-            <div id="options-container" class="options-grid"></div>
+            <h2 class="q-text" id="q-txt">السؤال...</h2>
+            <div class="options-grid" id="opts-grid"></div>
+        </div>
 
-            <div id="feedback" class="feedback-box">
-                <h3 id="fb-title" style="margin:0 0 5px 0;"></h3>
-                <p id="fb-text" style="margin:0; font-size:1rem; color:#334155;"></p>
-                <button onclick="quizApp.next()" class="btn" style="width:100%; margin-top:15px; padding:12px;">السؤال التالي ⬅️</button>
-            </div>
+        <div class="feedback-overlay" id="feedback">
+            <h3 id="fb-title" style="margin:0 0 5px 0;"></h3>
+            <p id="fb-msg" style="margin:0 0 10px 0; color:#334155; font-size:0.95rem;"></p>
+            <button onclick="app.next()" class="btn" style="margin:0; padding:12px;">استمرار</button>
         </div>
     </div>
 
     <div id="screen-result" class="screen hidden">
-        <div style="font-size: 5rem; margin-bottom: 10px;">🏆</div>
-        <h1>النتيجة النهائية</h1>
-        <div style="background:#f8fafc; padding:20px; border-radius:16px; width:100%; max-width:400px; margin:20px 0;">
-            <div style="font-size: 3.5rem; font-weight: 800; color: var(--primary);">
-                <span id="final-score">0</span>
+        <div style="font-size: 4rem; margin-bottom: 10px;">🏅</div>
+        <h1>نتائج الأداء</h1>
+        
+        <div style="background:white; padding:20px; border-radius:16px; width:100%; border:1px solid #e2e8f0; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-around; margin-bottom:15px;">
+                <div>
+                    <div style="font-size:0.8rem; color:#64748b;">النقاط</div>
+                    <div style="font-size:1.5rem; font-weight:bold; color:var(--primary);" id="fin-score">0</div>
+                </div>
+                <div>
+                    <div style="font-size:0.8rem; color:#64748b;">الدقة</div>
+                    <div style="font-size:1.5rem; font-weight:bold; color:var(--secondary);" id="fin-acc">0%</div>
+                </div>
             </div>
-            <p id="final-msg" style="margin:10px 0 0 0; font-weight:bold;"></p>
+            <p id="fin-msg" style="margin:0; font-weight:bold;"></p>
         </div>
-        <button onclick="location.reload()" class="btn">إعادة المحاولة 🔄</button>
+
+        <h3 style="margin:0; color:#475569;">الأوسمة المكتسبة</h3>
+        <div class="badges-grid" id="badges-container">
+            </div>
+
+        <button onclick="location.reload()" class="btn">تحدي جديد 🔄</button>
     </div>
 
 </div>
 
 <script>
 // ==========================================
-// 1. DATABASE (Consolidated & Cleaned)
+// 1. DATA (Full 190+ Questions)
 // ==========================================
-const database = [
-    // --- الوحدة الأولى ---
-    { q: "ما التعريف الأشمل للذكاء الاصطناعي؟", o: ["معالجة نصوص فقط", "برامج تحاكي القدرات المعرفية البشرية", "بيانات ضخمة فقط", "أجهزة تخزين"], a: 1, c: "الوحدة 1" },
-    { q: "من هو العالم الذي صاغ مصطلح الذكاء الاصطناعي؟", o: ["آلن تورنغ", "جون مكارثي", "غاري كاسباروف", "ألفا غو"], a: 1, c: "الوحدة 1" },
-    { q: "أي من التالي يُعد من مستويات الذكاء الاصطناعي؟", o: ["الذكاء البشري", "الذكاء التطبيقي", "الذكاء الاصطناعي العام", "الذكاء الفيزيائي"], a: 2, c: "الوحدة 1" },
-    { q: "تخصص يُعتبر فرعاً من فروع الذكاء الاصطناعي؟", o: ["الهندسة الكهربائية", "الشبكات العصبية", "الهندسة المدنية", "الأحياء الجزئي"], a: 1, c: "الوحدة 1" },
-    { q: "خوارزمية أحدثت نقلة نوعية في AI؟", o: ["الخوارزميات الخطية", "الشبكات العصبية العميقة", "الجداول الرياضية", "المتغيرات الرقمية"], a: 1, c: "الوحدة 1" },
-    { q: "متى ظهر الذكاء الاصطناعي التوليدي بقوة؟", o: ["1950-1980", "1980-2010", "2010-2020", "2020 - الآن"], a: 3, c: "الوحدة 1" },
-    { q: "من قطاعات استخدام الذكاء الاصطناعي؟", o: ["اتصالات فقط", "التعليم والصحة والطاقة", "هندسة وراثية", "أسلحة فقط"], a: 1, c: "الوحدة 1" },
-    { q: "مثال على استخدام AI في الأمن؟", o: ["تحسين التعليم", "التعرف على الأشخاص (فيديو)", "توليد موسيقى", "كتابة مقالات"], a: 1, c: "الوحدة 1" },
-    { q: "توجه مستقبلي للذكاء الاصطناعي؟", o: ["تقليل بيانات", "توقف خوارزميات", "نماذج العمل الكبيرة (LAMS)", "خوارزميات قديمة"], a: 2, c: "الوحدة 1" },
-    { q: "هدف استراتيجية سدايا (SDAIA)؟", o: ["زيادة مستشفيات", "جعل المملكة مركزاً عالمياً للبيانات وAI", "تقليل إنفاق", "منع استثمار"], a: 1, c: "الوحدة 1" },
+const db = [
+    // الوحدة الأولى
+    {q:"التعريف الأشمل للذكاء الاصطناعي؟", o:["معالجة نصوص","محاكاة القدرات المعرفية البشرية","بيانات ضخمة","تخزين"], a:1, c:"الوحدة 1"},
+    {q:"من صاغ مصطلح الذكاء الاصطناعي؟", o:["آلن تورنغ","جون مكارثي","كاسباروف","ألفا غو"], a:1, c:"الوحدة 1"},
+    {q:"من مستويات الذكاء الاصطناعي؟", o:["البشري","التطبيقي","العام (General AI)","الفيزيائي"], a:2, c:"الوحدة 1"},
+    {q:"فرع من فروع الذكاء الاصطناعي؟", o:["هندسة كهربائية","الشبكات العصبية","هندسة مدنية","أحياء"], a:1, c:"الوحدة 1"},
+    {q:"خوارزمية أحدثت نقلة نوعية؟", o:["خطية","الشبكات العصبية العميقة","جداول","متغيرات"], a:1, c:"الوحدة 1"},
+    {q:"متى ظهر الذكاء التوليدي؟", o:["1950-1980","1980-2010","2010-2020","2020-الآن"], a:3, c:"الوحدة 1"},
+    {q:"مجالات استخدام AI؟", o:["اتصالات فقط","تعليم وصحة وطاقة","وراثة","أسلحة"], a:1, c:"الوحدة 1"},
+    {q:"استخدام AI في الأمن؟", o:["تعليم","تعرف على الأشخاص (فيديو)","موسيقى","مقالات"], a:1, c:"الوحدة 1"},
+    {q:"توجه مستقبلي للـ AI؟", o:["تقليل بيانات","توقف خوارزميات","نماذج العمل الكبيرة (LAMS)","قديمة"], a:2, c:"الوحدة 1"},
+    {q:"هدف استراتيجية المملكة؟", o:["مستشفيات","مركز عالمي للبيانات وAI","تقليل إنفاق","منع استثمار"], a:1, c:"الوحدة 1"},
 
-    // --- الوحدة الثانية ---
-    { q: "المقصود بالبيانات؟", o: ["معلومات معالجة", "حقائق أولية غير مفسرة", "نتائج تحليل", "قرارات"], a: 1, c: "الوحدة 2" },
-    { q: "مثال على البيانات المهيكلة؟", o: ["نصوص", "صور وصوت", "جداول وقواعد بيانات", "تسجيلات"], a: 2, c: "الوحدة 2" },
-    { q: "الفرق بين البيانات والمعلومات؟", o: ["بيانات نتائج", "معلومات خام", "المعلومات بيانات تمت معالجتها", "نفس المعنى"], a: 2, c: "الوحدة 2" },
-    { q: "خاصية السرعة (Velocity) في البيانات الضخمة تعني؟", o: ["تنوع المصادر", "سرعة الإنتاج والمعالجة", "الموثوقية", "القيمة"], a: 1, c: "الوحدة 2" },
-    { q: "خاصية الموثوقية (Veracity) تعني؟", o: ["الحجم", "القيمة", "دقة البيانات وصحتها", "التنوع"], a: 2, c: "الوحدة 2" },
-    { q: "الترميز (Coding) في البيانات؟", o: ["دمج", "ترتيب", "تحويل النوعي إلى رقمي", "تقسيم"], a: 2, c: "الوحدة 2" },
-    { q: "التحليل الوصفي (Descriptive) يستخدم لـ؟", o: ["التنبؤ", "معرفة السبب", "وصف ما حدث (رسوم/جداول)", "المقارنة"], a: 2, c: "الوحدة 2" },
-    { q: "التحليل التنبؤي (Predictive) يهدف لـ؟", o: ["الاستكشاف", "توقع ما سيحدث مستقبلاً", "الوصف", "المقارنة"], a: 1, c: "الوحدة 2" },
-    { q: "أداة للتحليل الإحصائي المتقدم؟", o: ["Excel فقط", "Power BI", "Python & SPSS", "Google Sheets"], a: 2, c: "الوحدة 2" },
-    { q: "لضمان جودة التحليل يجب:", o: ["جمع كميات فقط", "تجاهل النقص", "تنظيف البيانات (Data Cleaning)", "مصدر واحد"], a: 2, c: "الوحدة 2" },
+    // الوحدة الثانية
+    {q:"تعريف البيانات؟", o:["معالجة","حقائق أولية غير مفسرة","نتائج","قرارات"], a:1, c:"الوحدة 2"},
+    {q:"بيانات مهيكلة؟", o:["نصوص","صور","جداول وقواعد بيانات","صوت"], a:2, c:"الوحدة 2"},
+    {q:"فرق بيانات ومعلومات؟", o:["بيانات نتائج","معلومات خام","المعلومات بيانات معالجة","نفس الشيء"], a:2, c:"الوحدة 2"},
+    {q:"السرعة (Velocity) تعني؟", o:["تنوع","سرعة الإنتاج والمعالجة","موثوقية","قيمة"], a:1, c:"الوحدة 2"},
+    {q:"الموثوقية (Veracity) تعني؟", o:["حجم","قيمة","دقة وصحة","تنوع"], a:2, c:"الوحدة 2"},
+    {q:"الترميز (Coding)؟", o:["دمج","ترتيب","تحويل نوعي لرقمي","تقسيم"], a:2, c:"الوحدة 2"},
+    {q:"تحليل وصفي؟", o:["تنبؤ","سببي","وصف ما حدث","مقارن"], a:2, c:"الوحدة 2"},
+    {q:"تحليل تنبؤي؟", o:["استكشاف","توقع المستقبل","وصف","مقارنة"], a:1, c:"الوحدة 2"},
+    {q:"أداة تحليل إحصائي؟", o:["Excel","PowerBI","Python/SPSS","Sheets"], a:2, c:"الوحدة 2"},
+    {q:"لضمان جودة التحليل؟", o:["كميات","تجاهل","تنظيف البيانات","مصدر واحد"], a:2, c:"الوحدة 2"},
 
-    // --- الوحدة الثالثة ---
-    { q: "الذكاء الاصطناعي الضيق (Narrow AI):", o: ["تفكير عام", "يؤدي مهمة محددة بدقة", "تعلم ذاتي شامل", "تجربة بلا بيانات"], a: 1, c: "الوحدة 3" },
-    { q: "مثال على الذكاء الضيق:", o: ["روبوت بشري", "أنظمة التوصية (يوتيوب)", "مشاعر كاملة", "حل كل المشاكل"], a: 1, c: "الوحدة 3" },
-    { q: "الذكاء العام (AGI):", o: ["متاح حالياً", "أداء أي مهمة فكرية كالبشر", "محدود", "نصي فقط"], a: 1, c: "الوحدة 3" },
-    { q: "الوكيل الذكي (Agent):", o: ["مهمة واحدة", "استقبال بلا قرار", "إدراك البيئة واتخاذ إجراء", "تخزين"], a: 2, c: "الوحدة 3" },
-    { q: "خاصية للوكيل الذكي:", o: ["أوامر مباشرة فقط", "لا يتعلم", "الاستقلالية والتفكير", "نصوص فقط"], a: 2, c: "الوحدة 3" },
-    { q: "الهدف من تعلم الآلة (ML):", o: ["برمجة يدوية", "التعلم من البيانات دون برمجة صريحة", "نصوص فقط", "إلغاء بيانات"], a: 1, c: "الوحدة 3" },
-    { q: "مثال تعلم موجه (Supervised):", o: ["تنظيم صور", "اكتشاف اختراق", "تصنيف إيميل (هام/غير هام)", "تقسيم عملاء"], a: 2, c: "الوحدة 3" },
-    { q: "تعلم غير موجه (Unsupervised):", o: ["بيانات مصنفة", "بيانات بدون تسميات", "تنظيف مسبق", "صوت"], a: 1, c: "الوحدة 3" },
-    { q: "تعلم معزز (Reinforcement):", o: ["بيانات كاملة", "مكافآت وعقوبات", "لا بيئة", "لا تدريب"], a: 1, c: "الوحدة 3" },
-    { q: "التعلم العميق (Deep Learning):", o: ["خوارزميات بسيطة", "شبكات عصبية متعددة الطبقات", "لا صور", "بيانات صغيرة"], a: 1, c: "الوحدة 3" },
+    // الوحدة الثالثة
+    {q:"ذكاء اصطناعي ضيق؟", o:["عام","مهمة محددة بدقة","تعلم شامل","بلا بيانات"], a:1, c:"الوحدة 3"},
+    {q:"مثال ذكاء ضيق؟", o:["روبوت بشري","توصيات يوتيوب","مشاعر","حل مشاكل"], a:1, c:"الوحدة 3"},
+    {q:"ذكاء عام (AGI)؟", o:["متاح","أداء أي مهمة كالبشر","محدود","نصي"], a:1, c:"الوحدة 3"},
+    {q:"وظيفة الوكيل الذكي؟", o:["مهمة واحدة","استقبال","إدراك واتخاذ إجراء","تخزين"], a:2, c:"الوحدة 3"},
+    {q:"خاصية الوكيل الذكي؟", o:["أوامر","لا يتعلم","استقلالية وتفكير","نصوص"], a:2, c:"الوحدة 3"},
+    {q:"هدف تعلم الآلة؟", o:["برمجة يدوية","تعلم من البيانات","نصوص","إلغاء بيانات"], a:1, c:"الوحدة 3"},
+    {q:"تعلم موجه (Supervised)؟", o:["صور عشوائية","اختراق","تصنيف إيميل","تقسيم عملاء"], a:2, c:"الوحدة 3"},
+    {q:"تعلم غير موجه؟", o:["مصنفة","بدون تسميات","تنظيف","صوت"], a:1, c:"الوحدة 3"},
+    {q:"تعلم معزز؟", o:["مصنفة","مكافآت وعقوبات","لا بيئة","لا تدريب"], a:1, c:"الوحدة 3"},
+    {q:"تعلم عميق؟", o:["بسيط","شبكات عصبية متعددة الطبقات","لا صور","صغيرة"], a:1, c:"الوحدة 3"},
 
-    // --- الوحدة الرابعة ---
-    { q: "معالجة اللغة الطبيعية (NLP):", o: ["صور لأرقام", "فهم وتحليل اللغة البشرية", "حركة روبوت", "أرقام فقط"], a: 1, c: "الوحدة 4" },
-    { q: "الذكاء 'يفهم' اللغة يعني:", o: ["كالبشر تماماً", "تحليل إحصائي للأنماط", "تخمين", "حفظ"], a: 1, c: "الوحدة 4" },
-    { q: "خطوة في NLP:", o: ["توليد صور", "تقطيع النص (Tokenization)", "تصنيف صور", "طقس"], a: 1, c: "الوحدة 4" },
-    { q: "تضمين الكلمات (Word Embeddings):", o: ["صور", "تمثيل الكلمات بأرقام للعلاقات", "ترجمة", "حذف"], a: 1, c: "الوحدة 4" },
-    { q: "أول خطوة لسؤال المستخدم:", o: ["إجابة", "بحث", "تحويل الجملة لتمثيل رقمي", "سؤال"], a: 2, c: "الوحدة 4" },
-    { q: "أداة لفهم السياق (Context):", o: ["Chatbots", "BERT", "Alexa", "Grammarly"], a: 1, c: "الوحدة 4" },
-    { q: "تعتمد Siri و Alexa على:", o: ["صور", "NLP للأوامر الصوتية", "ذكاء عام", "بيانات فقط"], a: 1, c: "الوحدة 4" },
-    { q: "تطبيق Chatbot:", o: ["ترجمة", "نصوص", "الرد الآلي على المحادثات", "صور طبية"], a: 2, c: "الوحدة 4" },
-    { q: "تحليل المشاعر (Sentiment Analysis):", o: ["وجوه", "لغة", "معرفة الرأي والنبرة", "جودة صور"], a: 2, c: "الوحدة 4" },
-    { q: "نتيجة تجربة الشات بوت:", o: ["وعي بشري", "تحليل أنماط بلا وعي", "لا يرد", "لا يتعلم"], a: 1, c: "الوحدة 4" },
+    // الوحدة الرابعة
+    {q:"معالجة لغة طبيعية (NLP)؟", o:["صور","فهم لغة بشرية","روبوت","أرقام"], a:1, c:"الوحدة 4"},
+    {q:"الذكاء 'يفهم' اللغة؟", o:["كالبشر","تحليل إحصائي","تخمين","حفظ"], a:1, c:"الوحدة 4"},
+    {q:"خطوة NLP؟", o:["توليد صور","تقطيع (Tokenization)","تصنيف صور","طقس"], a:1, c:"الوحدة 4"},
+    {q:"Word Embeddings؟", o:["صور","تمثيل رقمي للكلمات","ترجمة","حذف"], a:1, c:"الوحدة 4"},
+    {q:"أول خطوة لسؤال؟", o:["إجابة","بحث","تحويل لرقمي","سؤال"], a:2, c:"الوحدة 4"},
+    {q:"أداة سياق؟", o:["Chatbots","BERT","Alexa","Grammarly"], a:1, c:"الوحدة 4"},
+    {q:"Siri تعتمد على؟", o:["صور","NLP صوتي","عام","بيانات"], a:1, c:"الوحدة 4"},
+    {q:"Chatbot؟", o:["ترجمة","نصوص","رد آلي","صور"], a:2, c:"الوحدة 4"},
+    {q:"تحليل مشاعر؟", o:["وجوه","لغة","رأي/نبرة","صور"], a:2, c:"الوحدة 4"},
+    {q:"تجربة شات بوت؟", o:["وعي","تحليل أنماط","لا يرد","لا يتعلم"], a:1, c:"الوحدة 4"},
 
-    // --- الوحدة الخامسة ---
-    { q: "الأدوات المرئية (No-Code):", o: ["أكواد معقدة", "سحب وإفلات", "سحابة", "خبرة"], a: 1, c: "الوحدة 5" },
-    { q: "الرؤية الحاسوبية (Computer Vision):", o: ["نصوص", "تحليل صور وفيديو", "ترجمة", "كاميرا فقط"], a: 1, c: "الوحدة 5" },
-    { q: "هدف الرؤية الحاسوبية:", o: ["نصوص", "استخلاص معلومات من الصور", "صوت", "إشارات"], a: 1, c: "الوحدة 5" },
-    { q: "تطبيق رؤية حاسوبية:", o: ["كلام لنص", "التعرف على الوجه", "إحصاء", "موسيقى"], a: 1, c: "الوحدة 5" },
-    { q: "أول مرحلة بتحليل الصور:", o: ["اكتشاف خصائص", "الالتقاط (Acquisition)", "قرار", "تصنيف"], a: 1, c: "الوحدة 5" },
-    { q: "أداة صور بدون برمجة:", o: ["Photoshop", "Teachable Machine", "Excel", "MediaPipe"], a: 1, c: "الوحدة 5" },
-    { q: "Teachable Machine (Sound):", o: ["وجوه", "تصنيف الأصوات", "موبايل", "نصوص"], a: 1, c: "الوحدة 5" },
-    { q: "أداة لأوضاع الجسم:", o: ["Embeddings", "PoseNet / MediaPipe", "Translate", "ChatGPT"], a: 1, c: "الوحدة 5" },
-    { q: "ميزة أدوات No-Code:", o: ["وقت طويل", "معقدة", "سهلة وسريعة", "لا كاميرا"], a: 2, c: "الوحدة 5" },
-    { q: "هدف TM في التعليم:", o: ["صعوبة", "تقليل تفاعل", "تمكين الطلاب بسهولة", "للمختصين"], a: 2, c: "الوحدة 5" },
+    // الوحدة الخامسة
+    {q:"أدوات مرئية؟", o:["أكواد","سحب وإفلات","سحابة","خبرة"], a:1, c:"الوحدة 5"},
+    {q:"رؤية حاسوبية؟", o:["نصوص","تحليل صور وفيديو","ترجمة","كاميرا"], a:1, c:"الوحدة 5"},
+    {q:"هدف رؤية؟", o:["نصوص","معلومات من صور","صوت","إشارات"], a:1, c:"الوحدة 5"},
+    {q:"تطبيق رؤية؟", o:["كلام لنص","تعرف وجوه","إحصاء","موسيقى"], a:1, c:"الوحدة 5"},
+    {q:"أول مرحلة صور؟", o:["خصائص","التقاط","قرار","تصنيف"], a:1, c:"الوحدة 5"},
+    {q:"أداة بلا كود؟", o:["Photoshop","Teachable Machine","Excel","MediaPipe"], a:1, c:"الوحدة 5"},
+    {q:"Teachable Machine صوت؟", o:["وجوه","أصوات","موبايل","نصوص"], a:1, c:"الوحدة 5"},
+    {q:"أداة جسم؟", o:["Embeddings","MediaPipe/PoseNet","Translate","ChatGPT"], a:1, c:"الوحدة 5"},
+    {q:"ميزة No-Code؟", o:["وقت","معقدة","سهلة وسريعة","لا كاميرا"], a:2, c:"الوحدة 5"},
+    {q:"هدف TM تعليم؟", o:["صعوبة","تقليل","تمكين طلاب","مختصين"], a:2, c:"الوحدة 5"},
 
-    // --- الوحدة السادسة ---
-    { q: "الذكاء التوليدي (Generative AI):", o: ["تحليل فقط", "إنشاء محتوى جديد", "تسريع", "يدوي"], a: 1, c: "الوحدة 6" },
-    { q: "مبدأ عمل التوليدي:", o: ["قواعد ثابتة", "شبكات عصبية وتعلم عميق", "لا بيانات", "نصوص"], a: 1, c: "الوحدة 6" },
-    { q: "ميزة التوليدي:", o: ["تنبؤ", "الابتكار والإبداع", "تصنيف", "بسيط"], a: 1, c: "الوحدة 6" },
-    { q: "خاصية للتوليدي:", o: ["صعوبة", "محدودية", "تنوع المخرجات", "نوع واحد"], a: 2, c: "الوحدة 6" },
-    { q: "البرومبت (Prompt):", o: ["برنامج", "الأوامر/المدخلات", "نموذج", "خوارزمية"], a: 1, c: "الوحدة 6" },
-    { q: "جودة البرومبت:", o: ["لا تؤثر", "زمن فقط", "تحسن المخرجات", "سرعة"], a: 2, c: "الوحدة 6" },
-    { q: "نموذج أحادي الصيغة:", o: ["متعدد", "يدوي", "نوع واحد (مدخل ومخرج)", "صوت"], a: 2, c: "الوحدة 6" },
-    { q: "نموذج متعدد الصيغ:", o: ["نص فقط", "نص يولد صورة", "جداول", "أرقام"], a: 1, c: "الوحدة 6" },
-    { q: "فائدة للتوليدي:", o: ["نفقات", "تقليل إبداع", "تحسين إنتاجية", "صعوبة"], a: 2, c: "الوحدة 6" },
-    { q: "خطر تقني (الهلوسة):", o: ["تحليل", "إنتاج معلومات غير دقيقة", "نصوص", "تخزين"], a: 1, c: "الوحدة 6" },
+    // الوحدة السادسة
+    {q:"توليدي (Generative)؟", o:["تحليل","إنشاء محتوى","تسريع","يدوي"], a:1, c:"الوحدة 6"},
+    {q:"مبدأ توليدي؟", o:["قواعد","تعلم عميق","لا بيانات","نصوص"], a:1, c:"الوحدة 6"},
+    {q:"ميزة توليدي؟", o:["تنبؤ","ابتكار","تصنيف","بسيط"], a:1, c:"الوحدة 6"},
+    {q:"خاصية توليدي؟", o:["صعوبة","محدودية","تنوع","نوع واحد"], a:2, c:"الوحدة 6"},
+    {q:"برومبت (Prompt)؟", o:["برنامج","أوامر مستخدم","نموذج","خوارزمية"], a:1, c:"الوحدة 6"},
+    {q:"جودة برومبت؟", o:["لا تؤثر","زمن","تحسن مخرجات","سرعة"], a:2, c:"الوحدة 6"},
+    {q:"أحادي الصيغة؟", o:["متعدد","يدوي","نوع واحد","صوت"], a:2, c:"الوحدة 6"},
+    {q:"متعدد الصيغ؟", o:["نص فقط","نص لصورة","جداول","أرقام"], a:1, c:"الوحدة 6"},
+    {q:"فائدة توليدي؟", o:["نفقات","تقليل إبداع","إنتاجية","صعوبة"], a:2, c:"الوحدة 6"},
+    {q:"خطر توليدي؟", o:["تحليل","هلوسة","نصوص","تخزين"], a:1, c:"الوحدة 6"},
 
-    // --- الوحدة السابعة ---
-    { q: "هندسة الأوامر (Prompt Engineering):", o: ["خوارزميات", "صياغة الأوامر لأفضل نتيجة", "بيانات", "أكواد"], a: 1, c: "الوحدة 7" },
-    { q: "الأمر الواضح:", o: ["جودة أقل", "أخطاء", "دقة أعلى", "لا تأثير"], a: 2, c: "الوحدة 7" },
-    { q: "الهدف من الهندسة:", o: ["برمجة", "تحسين المخرجات", "جمع", "تسريع"], a: 1, c: "الوحدة 7" },
-    { q: "عناصر الأمر:", o: ["تعقيد", "هدف/وضوح/سياق", "سرعة", "بيانات"], a: 1, c: "الوحدة 7" },
-    { q: "تحدي في الأوامر:", o: ["إفراط", "وضوح", "الغموض", "تحديد"], a: 2, c: "الوحدة 7" },
-    { q: "تعيين الشخصية (Role):", o: ["جمالية", "تحديد الأسلوب والسياق", "تسريع", "تجنب"], a: 1, c: "الوحدة 7" },
-    { q: "رموز التحديد:", o: ["إخفاء", "تزيين", "فصل التعليمات والتركيز", "تسريع"], a: 2, c: "الوحدة 7" },
-    { q: "تنسيق المخرجات (Structured):", o: ["حجم", "بلا تنسيق", "تنظيم (جدول/قائمة)", "منع"], a: 2, c: "الوحدة 7" },
-    { q: "أمر لنص أدبي:", o: ["ترجمة", "كود", "بيت شعر", "قائمة"], a: 2, c: "الوحدة 7" },
-    { q: "مهارة الهندسة تعتمد على:", o: ["تنفيذ", "التجريب والتعديل", "نماذج", "لغة"], a: 1, c: "الوحدة 7" },
+    // الوحدة السابعة
+    {q:"هندسة أوامر؟", o:["خوارزمية","صياغة مدخلات","بيانات","أكواد"], a:1, c:"الوحدة 7"},
+    {q:"أمر واضح؟", o:["جودة أقل","أخطاء","دقة أعلى","لا تأثير"], a:2, c:"الوحدة 7"},
+    {q:"هدف هندسة؟", o:["برمجة","تحسين مخرجات","جمع","تسريع"], a:1, c:"الوحدة 7"},
+    {q:"عناصر أمر؟", o:["تعقيد","هدف/وضوح","سرعة","بيانات"], a:1, c:"الوحدة 7"},
+    {q:"تحدي أوامر؟", o:["إفراط","وضوح","غموض","تحديد"], a:2, c:"الوحدة 7"},
+    {q:"تعيين شخصية؟", o:["جمالية","تحديد أسلوب","تسريع","تجنب"], a:1, c:"الوحدة 7"},
+    {q:"رموز تحديد؟", o:["إخفاء","تزيين","فصل تعليمات","تسريع"], a:2, c:"الوحدة 7"},
+    {q:"تنسيق مخرجات؟", o:["حجم","بلا","تنظيم","منع"], a:2, c:"الوحدة 7"},
+    {q:"أمر أدبي؟", o:["ترجمة","كود","شعر","قائمة"], a:2, c:"الوحدة 7"},
+    {q:"مهارة هندسة؟", o:["تنفيذ","تجريب وتعديل","نماذج","لغة"], a:1, c:"الوحدة 7"},
 
-    // --- الوحدة الثامنة ---
-    { q: "هدف AI في التعليم:", o: ["استبدال معلم", "تخصيص (Personalization)", "أعباء", "تقليل مواد"], a: 1, c: "الوحدة 8" },
-    { q: "المستفيد الأول:", o: ["شركات", "الطلاب", "حكومات", "مكتبات"], a: 1, c: "الوحدة 8" },
-    { q: "استخدام بحثي:", o: ["فيديو", "تحليل بيانات ضخمة", "ألعاب", "موسيقى"], a: 1, c: "الوحدة 8" },
-    { q: "أماكن الاستخدام:", o: ["مدارس فقط", "شامل (مدارس/جامعات/منصات)", "مختبرات", "شركات"], a: 1, c: "الوحدة 8" },
-    { q: "وقت الاستخدام:", o: ["حصة", "قبل/أثناء/بعد", "بداية", "تصحيح"], a: 1, c: "الوحدة 8" },
-    { q: "أداة بحث علمي:", o: ["Duolingo", "Scholar Semantic", "Zoom", "ClassPoint"], a: 1, c: "الوحدة 8" },
-    { q: "لماذا AI تعليمياً؟", o: ["تكاليف", "جودة ودقة ووقت", "حد وصول", "إبطاء"], a: 1, c: "الوحدة 8" },
-    { q: "ميزة المهارات:", o: ["ضعف تفاعل", "تدريب مخصص للمستوى", "اعتماد", "تكلفة"], a: 1, c: "الوحدة 8" },
-    { q: "تحدي تعليمي:", o: ["تسريع", "نقص التفاعل البشري", "إبداع", "سهولة"], a: 1, c: "الوحدة 8" },
-    { q: "تطبيق تعليمي:", o: ["أزياء", "Math Thinkster", "فيديو", "موسيقى"], a: 1, c: "الوحدة 8" },
+    // الوحدة الثامنة
+    {q:"هدف تعليمي؟", o:["استبدال","تخصيص","أعباء","تقليل"], a:1, c:"الوحدة 8"},
+    {q:"مستفيد أول؟", o:["شركات","طلاب","حكومة","مكتبة"], a:1, c:"الوحدة 8"},
+    {q:"بحث علمي؟", o:["فيديو","تحليل بيانات","ألعاب","موسيقى"], a:1, c:"الوحدة 8"},
+    {q:"مكان استخدام؟", o:["مدارس","شامل","مختبر","شركة"], a:1, c:"الوحدة 8"},
+    {q:"وقت استخدام؟", o:["حصة","قبل/أثناء/بعد","بداية","تصحيح"], a:1, c:"الوحدة 8"},
+    {q:"أداة بحث؟", o:["Duolingo","Scholar Semantic","Zoom","ClassPoint"], a:1, c:"الوحدة 8"},
+    {q:"لماذا AI تعليم؟", o:["تكلفة","جودة ووقت","حد","إبطاء"], a:1, c:"الوحدة 8"},
+    {q:"ميزة مهارات؟", o:["ضعف","تدريب مخصص","اعتماد","تكلفة"], a:1, c:"الوحدة 8"},
+    {q:"تحدي تعليم؟", o:["تسريع","نقص تفاعل بشري","إبداع","سهولة"], a:1, c:"الوحدة 8"},
+    {q:"تطبيق تعليمي؟", o:["أزياء","Math Thinkster","فيديو","موسيقى"], a:1, c:"الوحدة 8"},
 
-    // --- الوحدة التاسعة ---
-    { q: "هدف الحج والعمرة:", o: ["موظفين", "تسهيل المناسك", "تقليل تقنية", "إلغاء"], a: 1, c: "الوحدة 9" },
-    { q: "تقنية حشود:", o: ["ورق", "كاميرات وتحليل كثافة", "صوت", "تنظيف"], a: 1, c: "الوحدة 9" },
-    { q: "فائدة للحاج:", o: ["مالية", "إرشاد فوري", "نوم", "منع"], a: 1, c: "الوحدة 9" },
-    { q: "أمن الحج:", o: ["مداخل", "تنبؤ بالازدحام", "منع خرائط", "استبدال"], a: 1, c: "الوحدة 9" },
-    { q: "تطبيق حج:", o: ["صور", "نسك (Nusuk)", "موسيقى", "فيديو"], a: 1, c: "الوحدة 9" },
-    { q: "مستخدم نقل:", o: ["مصانع", "سائق وركاب", "أطفال", "تلفاز"], a: 1, c: "الوحدة 9" },
-    { q: "سيارات ذكية:", o: ["صور", "كبح وتنبيه مسار", "فيديو", "موسيقى"], a: 1, c: "الوحدة 9" },
-    { q: "أماكن نقل:", o: ["قطار", "مدن/طرق/مطارات", "مدارس", "منزل"], a: 1, c: "الوحدة 9" },
-    { q: "سبب نقل ذكي:", o: ["زحام", "سلامة أقل", "تحسين مرور", "إلغاء إشارات"], a: 2, c: "الوحدة 9" },
-    { q: "عيب نقل ذكي:", o: ["استجابة", "تلوث", "أعطال تقنية", "وقت"], a: 2, c: "الوحدة 9" },
+    // الوحدة التاسعة
+    {q:"هدف حج؟", o:["موظفين","تسهيل مناسك","تقليل تقنية","إلغاء"], a:1, c:"الوحدة 9"},
+    {q:"تقنية حشود؟", o:["ورق","كاميرات ذكية","صوت","تنظيف"], a:1, c:"الوحدة 9"},
+    {q:"فائدة حاج؟", o:["مالية","إرشاد فوري","نوم","منع"], a:1, c:"الوحدة 9"},
+    {q:"أمن حج؟", o:["مداخل","تنبؤ ازدحام","منع خرائط","استبدال"], a:1, c:"الوحدة 9"},
+    {q:"تطبيق حج؟", o:["صور","نسك","موسيقى","فيديو"], a:1, c:"الوحدة 9"},
+    {q:"مستخدم نقل؟", o:["مصانع","سائق","أطفال","تلفاز"], a:1, c:"الوحدة 9"},
+    {q:"سيارات ذكية؟", o:["صور","كبح تلقائي","فيديو","موسيقى"], a:1, c:"الوحدة 9"},
+    {q:"مكان نقل؟", o:["قطار","شامل","مدارس","منزل"], a:1, c:"الوحدة 9"},
+    {q:"سبب نقل ذكي؟", o:["زحام","سلامة","تحسين مرور","إلغاء"], a:2, c:"الوحدة 9"},
+    {q:"عيب نقل؟", o:["استجابة","تلوث","أعطال","وقت"], a:2, c:"الوحدة 9"},
 
-    // --- الوحدة العاشرة ---
-    { q: "هدف صحي:", o: ["مالية", "تحسين تشخيص", "تقليل أجهزة", "استبدال"], a: 1, c: "الوحدة 10" },
-    { q: "مثال تشخيص:", o: ["صوت", "تحليل أشعة (أورام)", "أفلام", "أغاني"], a: 1, c: "الوحدة 10" },
-    { q: "المستفيد:", o: ["مرضى", "ممرضين", "الجميع (مرضى/أطباء)", "ألعاب"], a: 2, c: "الوحدة 10" },
-    { q: "أماكن صحية:", o: ["بحث", "قطاع طبي شامل", "سينما", "ألعاب"], a: 1, c: "الوحدة 10" },
-    { q: "وقت صحي:", o: ["مرض", "علاج", "مستمر (قبل/أثناء/بعد)", "جراحة"], a: 2, c: "الوحدة 10" },
-    { q: "ميزة صحية:", o: ["أخطاء", "تكلفة", "دقة وسرعة", "عدم متابعة"], a: 2, c: "الوحدة 10" },
-    { q: "يوتيوب:", o: ["مباني", "توصية محتوى", "سكر", "أدوية"], a: 1, c: "الوحدة 10" },
-    { q: "ميزة ترفيه:", o: ["فقدان إنسان", "تحسين جودة", "تكلفة", "تقليل دقة"], a: 1, c: "الوحدة 10" },
-    { q: "توليد صور:", o: ["Spotify", "DALL-E", "Netflix", "ChatGPT"], a: 1, c: "الوحدة 10" },
-    { q: "عيب إبداعي:", o: ["تسريع", "أفكار", "نقص روح وتحيز", "تصميم"], a: 2, c: "الوحدة 10" },
+    // الوحدة العاشرة
+    {q:"هدف صحي؟", o:["مالية","تشخيص دقيق","تقليل أجهزة","استبدال"], a:1, c:"الوحدة 10"},
+    {q:"مثال تشخيص؟", o:["صوت","تحليل أشعة","أفلام","أغاني"], a:1, c:"الوحدة 10"},
+    {q:"مستفيد صحي؟", o:["مرضى","ممرض","الجميع","ألعاب"], a:2, c:"الوحدة 10"},
+    {q:"مكان صحي؟", o:["بحث","قطاع طبي","سينما","ألعاب"], a:1, c:"الوحدة 10"},
+    {q:"وقت صحي؟", o:["مرض","علاج","مستمر","جراحة"], a:2, c:"الوحدة 10"},
+    {q:"ميزة صحية؟", o:["أخطاء","تكلفة","دقة","عدم متابعة"], a:2, c:"الوحدة 10"},
+    {q:"يوتيوب؟", o:["مباني","توصية محتوى","سكر","أدوية"], a:1, c:"الوحدة 10"},
+    {q:"ميزة ترفيه؟", o:["فقدان","جودة","تكلفة","دقة"], a:1, c:"الوحدة 10"},
+    {q:"توليد صور؟", o:["Spotify","DALL-E","Netflix","ChatGPT"], a:1, c:"الوحدة 10"},
+    {q:"عيب إبداع؟", o:["تسريع","أفكار","نقص روح","تصميم"], a:2, c:"الوحدة 10"},
 
-    // --- الوحدة 11 ---
-    { q: "هدف التطبيقات:", o: ["بيانات", "تطبيق لاتخاذ قرار", "استبدال", "إلغاء"], a: 1, c: "الوحدة 11" },
-    { q: "تنقيب (Mining):", o: ["تخزين", "اكتشاف أنماط", "حذف", "برنامج"], a: 1, c: "الوحدة 11" },
-    { q: "مراحل تنقيب:", o: ["واجهة", "فهم/إعداد/نمذجة", "أسعار", "براءة"], a: 1, c: "الوحدة 11" },
-    { q: "فهم البيانات:", o: ["تدريب", "توصيف وجودة", "نشر", "اختبار"], a: 1, c: "الوحدة 11" },
-    { q: "إعداد البيانات:", o: ["واجهة", "تنظيف وتوحيد", "إعلان", "نشر"], a: 1, c: "الوحدة 11" },
-    { q: "نمذجة:", o: ["حجم", "بناء نموذج", "واجهة", "ميزانية"], a: 1, c: "الوحدة 11" },
-    { q: "بعد التدريب:", o: ["اختيار", "تقييم", "تنظيف", "جمع"], a: 1, c: "الوحدة 11" },
-    { q: "اختيار تطبيق:", o: ["دليل", "هدف/بيانات/خصوصية", "كهرباء", "موظفين"], a: 1, c: "الوحدة 11" },
-    { q: "تدريب بلا كود:", o: ["Excel", "Teachable Machine", "PPT", "Zoom"], a: 1, c: "الوحدة 11" },
-    { q: "متابعة:", o: ["إيقاف", "مراقبة وتحديث", "صلاحيات", "حذف"], a: 1, c: "الوحدة 11" },
+    // الوحدة 11
+    {q:"هدف تطبيقات؟", o:["بيانات","تطبيق قرار","استبدال","إلغاء"], a:1, c:"الوحدة 11"},
+    {q:"تنقيب بيانات؟", o:["تخزين","اكتشاف أنماط","حذف","برنامج"], a:1, c:"الوحدة 11"},
+    {q:"مراحل تنقيب؟", o:["واجهة","فهم/إعداد","أسعار","براءة"], a:1, c:"الوحدة 11"},
+    {q:"فهم بيانات؟", o:["تدريب","توصيف","نشر","اختبار"], a:1, c:"الوحدة 11"},
+    {q:"إعداد بيانات؟", o:["واجهة","تنظيف","إعلان","نشر"], a:1, c:"الوحدة 11"},
+    {q:"نمذجة؟", o:["حجم","بناء نموذج","واجهة","ميزانية"], a:1, c:"الوحدة 11"},
+    {q:"بعد تدريب؟", o:["اختيار","تقييم","تنظيف","جمع"], a:1, c:"الوحدة 11"},
+    {q:"اختيار تطبيق؟", o:["دليل","هدف/بيانات","كهرباء","موظفين"], a:1, c:"الوحدة 11"},
+    {q:"تدريب بلا كود؟", o:["Excel","Teachable Machine","PPT","Zoom"], a:1, c:"الوحدة 11"},
+    {q:"متابعة؟", o:["إيقاف","تحديث","صلاحيات","حذف"], a:1, c:"الوحدة 11"},
 
-    // --- الوحدة 12 ---
-    { q: "هدف مدن ذكية:", o: ["طاقة", "جودة حياة", "تقليل تقنية", "بشر"], a: 1, c: "الوحدة 12" },
-    { q: "مخرج تحول رقمي:", o: ["مباني", "مدن ذكية", "طرق", "ورق"], a: 1, c: "الوحدة 12" },
-    { q: "عنصر رؤية:", o: ["مركبات", "نقل مستدام", "كاميرات أقل", "طاقة أحفورية"], a: 1, c: "الوحدة 12" },
-    { q: "بنية تحتية:", o: ["أنظمة متصلة", "تراب", "أسواق", "مباني"], a: 0, c: "الوحدة 12" },
-    { q: "إشارات ذكية:", o: ["زينة", "تنظيم مروري", "توقف", "تعطيل"], a: 1, c: "الوحدة 12" },
-    { q: "AI بنقل مستدام:", o: ["إلغاء", "تخطيط وتحليل", "سائق", "تقليل تقنية"], a: 1, c: "الوحدة 12" },
-    { q: "أمن مدن:", o: ["عادية", "بشر", "تحليل فوري للفيديو", "مسح"], a: 2, c: "الوحدة 12" },
-    { q: "أزمات:", o: ["تأخير", "بطء", "سرعة استجابة", "إلغاء"], a: 2, c: "الوحدة 12" },
-    { q: "كشف مخاطر:", o: ["يدوي", "استشعار", "ورق", "انتظار"], a: 1, c: "الوحدة 12" },
-    { q: "Sustainable Transport:", o: ["Smart", "نقل مستدام", "Safety", "Crisis"], a: 1, c: "الوحدة 12" },
+    // الوحدة 12
+    {q:"هدف مدن ذكية؟", o:["طاقة","جودة حياة","تقليل","بشر"], a:1, c:"الوحدة 12"},
+    {q:"مخرج تحول؟", o:["مباني","مدن ذكية","طرق","ورق"], a:1, c:"الوحدة 12"},
+    {q:"عنصر رؤية؟", o:["مركبات","نقل مستدام","كاميرات","طاقة"], a:1, c:"الوحدة 12"},
+    {q:"بنية تحتية؟", o:["أنظمة متصلة","تراب","أسواق","مباني"], a:0, c:"الوحدة 12"},
+    {q:"إشارات ذكية؟", o:["زينة","تنظيم مرور","توقف","تعطيل"], a:1, c:"الوحدة 12"},
+    {q:"نقل مستدام؟", o:["إلغاء","تخطيط كفؤ","سائق","تقليل"], a:1, c:"الوحدة 12"},
+    {q:"أمن مدن؟", o:["عادية","بشر","تحليل فوري","مسح"], a:2, c:"الوحدة 12"},
+    {q:"أزمات؟", o:["تأخير","بطء","سرعة","إلغاء"], a:2, c:"الوحدة 12"},
+    {q:"كشف مخاطر؟", o:["يدوي","استشعار","ورق","انتظار"], a:1, c:"الوحدة 12"},
+    {q:"Sustainable Transport؟", o:["Smart","نقل مستدام","Safety","Crisis"], a:1, c:"الوحدة 12"},
 
-    // --- الوحدة 13 ---
-    { q: "فكرة مجتمعية:", o: ["أداة", "قوة مؤثرة", "ترفيه", "لا تأثير"], a: 1, c: "الوحدة 13" },
-    { q: "مساهمة:", o: ["تعقيد", "تسهيل وصول", "تقليل", "إلغاء"], a: 1, c: "الوحدة 13" },
-    { q: "تغيير حياة:", o: ["تعطيل", "صعوبة", "تحسين", "تقليل مهارات"], a: 2, c: "الوحدة 13" },
-    { q: "تحدي:", o: ["روابط", "اعتماد زائد", "تواصل", "اختفاء"], a: 1, c: "الوحدة 13" },
-    { q: "أثر عمل:", o: ["يدوي", "أتمتة", "مهارات أقل", "منع"], a: 1, c: "الوحدة 13" },
-    { q: "وظيفة جديدة:", o: ["طباعة", "مكان منتج", "مطور أنظمة", "صحف"], a: 2, c: "الوحدة 13" },
-    { q: "مهارة:", o: ["زراعة", "رقمية", "بدنية", "حفظ"], a: 1, c: "الوحدة 13" },
-    { q: "تكيف:", o: ["اكتفاء", "قديم", "تدريب مستمر", "تجاهل"], a: 2, c: "الوحدة 13" },
-    { q: "هدف فصل:", o: ["إلغاء", "فهم تأثير", "إحلال", "منع"], a: 1, c: "الوحدة 13" },
-    { q: "Automation:", o: ["Digitalization", "أتمتة", "Intelligence", "Mechanism"], a: 1, c: "الوحدة 13" },
+    // الوحدة 13
+    {q:"فكرة مجتمعية؟", o:["أداة","قوة مؤثرة","ترفيه","لا تأثير"], a:1, c:"الوحدة 13"},
+    {q:"مساهمة؟", o:["تعقيد","تسهيل وصول","تقليل","إلغاء"], a:1, c:"الوحدة 13"},
+    {q:"تغيير حياة؟", o:["تعطيل","صعوبة","تحسين","تقليل"], a:2, c:"الوحدة 13"},
+    {q:"تحدي اجتماعي؟", o:["روابط","اعتماد زائد","تواصل","اختفاء"], a:1, c:"الوحدة 13"},
+    {q:"أثر عمل؟", o:["يدوي","أتمتة","مهارات أقل","منع"], a:1, c:"الوحدة 13"},
+    {q:"وظيفة جديدة؟", o:["طباعة","مكان","مطور أنظمة","صحف"], a:2, c:"الوحدة 13"},
+    {q:"مهارة؟", o:["زراعة","رقمية","بدنية","حفظ"], a:1, c:"الوحدة 13"},
+    {q:"تكيف؟", o:["اكتفاء","قديم","تدريب مستمر","تجاهل"], a:2, c:"الوحدة 13"},
+    {q:"هدف فصل؟", o:["إلغاء","فهم تأثير","إحلال","منع"], a:1, c:"الوحدة 13"},
+    {q:"Automation؟", o:["Digital","أتمتة","Intel","Mechanism"], a:1, c:"الوحدة 13"},
 
-    // --- الوحدة 14 ---
-    { q: "سبب اهتمام أخلاقي:", o: ["قلة", "انتشار واسع", "لا ضوابط", "إيقاف"], a: 1, c: "الوحدة 14" },
-    { q: "قضية رئيسية:", o: ["تطبيقات", "عدالة وخصوصية", "حجم", "سرعة"], a: 1, c: "الوحدة 14" },
-    { q: "هدف حوكمة:", o: ["تقليل", "تنظيم", "منع", "تعقيد"], a: 1, c: "الوحدة 14" },
-    { q: "مبدأ حوكمة:", o: ["إخفاء", "شفافية", "جمع", "تجاهل"], a: 1, c: "الوحدة 14" },
-    { q: "تحدي أخلاقي:", o: ["بيانات قليلة", "بيانات حساسة", "بطء", "تأخر"], a: 1, c: "الوحدة 14" },
-    { q: "مسؤولية:", o: ["سرعة", "من المسؤول؟", "واجهة", "تكلفة"], a: 1, c: "الوحدة 14" },
-    { q: "تنظيم جيد:", o: ["منع", "حماية", "تعقيد", "تقليل"], a: 1, c: "الوحدة 14" },
-    { q: "مستقبل:", o: ["تقليل", "قابلة للتفسير", "إلغاء", "غير شفاف"], a: 1, c: "الوحدة 14" },
-    { q: "نتيجة التزام:", o: ["تقليل ثقة", "تعزيز ثقة", "تعطيل", "إبطاء"], a: 1, c: "الوحدة 14" },
-    { q: "Transparency:", o: ["Equality", "شفافية", "Ethics", "Trust"], a: 1, c: "الوحدة 14" },
+    // الوحدة 14
+    {q:"اهتمام أخلاقي؟", o:["قلة","انتشار وتأثير","لا ضوابط","إيقاف"], a:1, c:"الوحدة 14"},
+    {q:"قضية رئيسية؟", o:["تطبيقات","عدالة وخصوصية","حجم","سرعة"], a:1, c:"الوحدة 14"},
+    {q:"هدف حوكمة؟", o:["تقليل","تنظيم","منع","تعقيد"], a:1, c:"الوحدة 14"},
+    {q:"مبدأ حوكمة؟", o:["إخفاء","شفافية","جمع","تجاهل"], a:1, c:"الوحدة 14"},
+    {q:"تحدي أخلاقي؟", o:["بيانات قليلة","بيانات حساسة","بطء","تأخر"], a:1, c:"الوحدة 14"},
+    {q:"مسؤولية؟", o:["سرعة","من المسؤول؟","واجهة","تكلفة"], a:1, c:"الوحدة 14"},
+    {q:"تنظيم جيد؟", o:["منع","حماية","تعقيد","تقليل"], a:1, c:"الوحدة 14"},
+    {q:"مستقبل؟", o:["تقليل","قابل للتفسير","إلغاء","غير شفاف"], a:1, c:"الوحدة 14"},
+    {q:"نتيجة التزام؟", o:["تقليل","تعزيز ثقة","تعطيل","إبطاء"], a:1, c:"الوحدة 14"},
+    {q:"Transparency؟", o:["Equality","شفافية","Ethics","Trust"], a:1, c:"الوحدة 14"},
 
-    // --- الواجبات (صواب وخطأ) ---
-    { q: "لا يمكن للذكاء الاصطناعي التعرف على الصوت بدون برمجة.", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "أداة تدريب صور سهلة؟", o: ["لغة", "Teachable Machine", "Excel", "Notepad"], a: 1, c: "واجبات" },
-    { q: "مفهوم فهم الصور؟", o: ["رؤية حاسوبية", "NLP", "بيانات", "صوت"], a: 0, c: "واجبات" },
-    { q: "أدوات مرئية متاحة لبناء نماذج؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "أدوات مرئية للمحترفين فقط؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "توليدي ينتج نص وإبداع؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "توليدي قواعد ثابتة؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "AI يفهم لغة بلا خوارزمية؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "شات بوت خدمة عملاء؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "NLP لا تستخدم ترجمة؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "فهم السياق جزء من التحليل؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "تقنية لغة بشرية؟", o: ["NLP", "CV", "IOT", "AI"], a: 0, c: "واجبات" },
-    { q: "تطبيق تفاعل نصي؟", o: ["دردشة آلية", "رسام", "كاميرا", "منبه"], a: 0, c: "واجبات" },
-    { q: "رؤية حاسوبية تحلل صور؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "AI ترجمة وتشخيص؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "استراتيجية المملكة 2025؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "مصطلح AI 1956؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "AI لا علاقة ببيانات ضخمة؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "قطاع استراتيجية المملكة؟", o: ["زراعة فقط", "تعليم وصحة", "فضاء", "بناء"], a: 1, c: "واجبات" },
-    { q: "أول اختبار تفكير؟", o: ["تورينغ", "نيوتن", "تسلا", "أديسون"], a: 0, c: "واجبات" },
-    { q: "بيانات ومعلومات نفس الشيء؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "تنظيم بيانات يساعد؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "جداول عمليات بسيطة فقط؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "AI يحتاج بيانات تدريب؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "فرق بيانات معلومات؟", o: ["معلومات تحليل", "بيانات تحليل", "نفس الشيء", "عكس"], a: 0, c: "واجبات" },
-    { q: "أداة إدخال بيانات؟", o: ["جداول حسابية", "رسام", "موسيقى", "لعبة"], a: 0, c: "واجبات" },
-    { q: "أمر غير واضح؟", o: ["استجابة غير دقيقة", "دقة", "سرعة", "جودة"], a: 0, c: "واجبات" },
-    { q: "أمر للشرح؟", o: ["استفهامي", "وصفي", "توجيهي", "إبداعي"], a: 0, c: "واجبات" },
-    { q: "أمر غامض دقيق؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "AI في نقل؟", o: ["مركبات ذاتية", "خيول", "مشى", "دراجة"], a: 0, c: "واجبات" },
-    { q: "تحديد هدف بالأمر؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "أنواع أوامر صحيحة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "ChatGPT صور فقط؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "تخصيص تعليمي؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "استخدام تعليمي؟", o: ["تخصيص", "إلغاء", "منع", "لعب"], a: 0, c: "واجبات" },
-    { q: "AI صناعة فقط؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "صياغة لا تؤثر؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "توليدي قواعد ثابتة (مكرر)؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "مبدأ توليدي؟", o: ["تعلم عميق", "جداول", "يدوي", "خطي"], a: 0, c: "واجبات" },
-    { q: "استخدام DALL-E؟", o: ["توليد صور", "نص", "صوت", "فيديو"], a: 0, c: "واجبات" },
-    { q: "خطر توليدي؟", o: ["معلومات غير دقيقة", "دقة", "سرعة", "توفير"], a: 0, c: "واجبات" },
-    { q: "تدريب مهني؟", o: ["دعم تعلم سريع", "بطء", "تعقيد", "منع"], a: 0, c: "واجبات" },
-    { q: "تعلم ذاتي؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "AI لا يستخدم تعليم؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "تخصيص ترفيهي؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "AI لا يولد أفكار؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "أداة صور من وصف؟", o: ["DALL-E", "Word", "Excel", "Siri"], a: 0, c: "واجبات" },
-    { q: "ذاتية قيادة قرارات؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "AI تعليم فقط؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "AI يقلل ازدحام؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" }, // Correct logic: Can it reduce? True -> Opt 0
-    { q: "فتاوى روبوتات؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "كاميرات حشود؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "روبوتات جراحة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" }, // Correct logic: Are they used? Yes -> True
-    { q: "استشعار أمان؟", o: ["كشف مبكر", "تأخير", "تجاهل", "خطر"], a: 0, c: "واجبات" },
-    { q: "AI يقلل تعليم مستمر؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "دعم كبار السن؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "ضعف خصوصية؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "وظائف جديدة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "Runway ML نصي فقط؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "اختيار أداة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "مرحلة قبل النشر؟", o: ["تقييم نموذج", "جمع", "فهم", "حذف"], a: 0, c: "واجبات" },
-    { q: "دورة حياة تبدأ بتقييم؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "AI لا تأثير اجتماعي؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "Teachable Machine لا كود؟", o: ["Teachable Machine", "Java", "C++", "Python"], a: 0, c: "واجبات" },
-    { q: "TM لا خبرة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "توصية ترفيه؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "نقل مستدام بيانات؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" }, // Correct logic: Does it rely on data? Yes -> True
-    { q: "بنية ذكية انبعاثات؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "مهارة مستقبل؟", o: ["رقمية", "يدوية", "زراعة", "نوم"], a: 0, c: "واجبات" },
-    { q: "AI لا أخلاقيات؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "تحدي خصوصية؟", o: ["جمع معلومات حساسة", "سرعة", "دقة", "لون"], a: 0, c: "واجبات" },
-    { q: "قوانين ثقة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "أنظمة لا قانون؟", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
-    { q: "شفافية حوكمة؟", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
-    { q: "هدف حوكمة؟", o: ["ضبط الاستخدام", "منع", "تعقيد", "إلغاء"], a: 0, c: "واجبات" }
+    // الواجبات (الصواب والخطأ)
+    {q:"لا يمكن لـ AI التعرف على الصوت بلا برمجة", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"أداة تدريب صور سهلة؟", o:["لغة","Teachable Machine","Excel","Notepad"], a:1, c:"واجبات"},
+    {q:"مفهوم فهم الصور؟", o:["رؤية حاسوبية","NLP","بيانات","صوت"], a:0, c:"واجبات"},
+    {q:"أدوات مرئية لبناء نماذج متاحة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"أدوات مرئية للمحترفين فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"توليدي ينتج نص؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"توليدي قواعد ثابتة؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"AI يفهم لغة بلا خوارزمية؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"شات بوت خدمة عملاء؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"NLP لا تستخدم ترجمة؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"فهم السياق جزء من التحليل؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"تقنية تحليل لغة؟", o:["NLP","CV","IOT","DB"], a:0, c:"واجبات"},
+    {q:"تطبيق تفاعل نصي؟", o:["دردشة","رسام","كاميرا","ساعة"], a:0, c:"واجبات"},
+    {q:"رؤية حاسوبية تحلل صور؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"AI ترجمة وتشخيص؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"استراتيجية المملكة 2025؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"مصطلح AI 1956؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"AI لا علاقة ببيانات ضخمة؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"قطاع استراتيجية المملكة؟", o:["زراعة","تعليم وصحة","سياحة","فضاء"], a:1, c:"واجبات"},
+    {q:"أول اختبار تفكير؟", o:["تورينغ","نيوتن","اينشتاين","بيل"], a:0, c:"واجبات"},
+    {q:"بيانات ومعلومات نفس الشيء؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"تنظيم بيانات يساعد؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"جداول عمليات بسيطة فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"AI يحتاج بيانات تدريب؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"فرق بيانات معلومات؟", o:["معلومات تحليل","بيانات تحليل","لا فرق","عكس"], a:0, c:"واجبات"},
+    {q:"أداة إدخال بيانات؟", o:["جداول","رسام","فيديو","مفكرة"], a:0, c:"واجبات"},
+    {q:"مشكلة أمر غير واضح؟", o:["غير دقيقة","دقيقة","لا استجابة","سرعة"], a:0, c:"واجبات"},
+    {q:"أمر للشرح؟", o:["استفهامي","وصفي","توجيهي","إبداعي"], a:0, c:"واجبات"},
+    {q:"أمر غامض دقيق؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"AI في نقل؟", o:["مركبات ذاتية","عربة","دراجة","مشى"], a:0, c:"واجبات"},
+    {q:"تحديد هدف بالأمر؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"أنواع أوامر صحيحة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"ChatGPT صور فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"تخصيص تعليمي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"استخدام تعليمي؟", o:["تخصيص","إلغاء","منع","رسوم"], a:0, c:"واجبات"},
+    {q:"AI صناعة فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"صياغة لا تؤثر؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"مبدأ توليدي؟", o:["تعلم عميق","قواعد","يدوي","جداول"], a:0, c:"واجبات"},
+    {q:"DALL-E استخدام؟", o:["صور","نصوص","صوت","فيديو"], a:0, c:"واجبات"},
+    {q:"خطر توليدي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"تدريب مهني؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"تعلم ذاتي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"AI لا يستخدم تعليم؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"تخصيص ترفيهي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"AI لا يولد أفكار؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"أداة صور من وصف؟", o:["DALL-E","Excel","Word","Teams"], a:0, c:"واجبات"},
+    {q:"ذاتية قيادة قرارات؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"AI تعليم فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"AI يقلل ازدحام؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"فتاوى روبوتات؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"كاميرات حج؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"روبوتات جراحة لا تستخدم؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"استشعار أمان؟", o:["كشف مبكر","زيادة","تجاهل","لا"], a:0, c:"واجبات"},
+    {q:"AI يقلل تعليم مستمر؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"دعم كبار السن؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"تحدي خصوصية؟", o:["ضعف","أمان","تحسن","لا"], a:0, c:"واجبات"},
+    {q:"وظائف جديدة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"Runway ML نصي فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"اختيار أداة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"مرحلة قبل النشر؟", o:["تقييم","حذف","جمع","لا"], a:0, c:"واجبات"},
+    {q:"دورة حياة تبدأ بتقييم؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"AI لا تأثير اجتماعي؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"أداة بلا كود؟", o:["Teachable Machine","C++","Java","Python"], a:0, c:"واجبات"},
+    {q:"TM لا خبرة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"توصية ترفيه؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"نقل مستدام لا بيانات؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"بنية ذكية انبعاثات؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"مهارة مستقبل؟", o:["رقمية","زراعة","حياكة","صيد"], a:0, c:"واجبات"},
+    {q:"AI لا أخلاقيات؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"تحدي خصوصية؟", o:["حساسة","سرعة","دقة","لون"], a:0, c:"واجبات"},
+    {q:"قوانين ثقة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"أنظمة لا قانون؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
+    {q:"شفافية حوكمة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
+    {q:"هدف حوكمة؟", o:["مسؤول","منع","تعقيد","سرية"], a:0, c:"واجبات"}
 ];
 
-// ==========================================
-// 2. APP LOGIC
-// ==========================================
-const quizApp = {
-    state: {
-        questions: [],
-        currentIdx: 0,
-        score: 0,
-        timer: null,
-        timeLeft: 30,
-        powerUps: { '5050': 2, 'time': 2, 'skip': 2 },
-        isTimeFrozen: false
-    },
-
-    elements: {
-        slider: document.getElementById('q-slider'),
-        countVal: document.getElementById('q-count-val'),
-        totalDB: document.getElementById('total-db-count'),
-        screens: {
-            start: document.getElementById('screen-start'),
-            quiz: document.getElementById('screen-quiz'),
-            result: document.getElementById('screen-result')
-        },
-        quiz: {
-            score: document.getElementById('score'),
-            timer: document.getElementById('timer-text'),
-            progress: document.getElementById('progress'),
-            cat: document.getElementById('q-category'),
-            text: document.getElementById('q-text'),
-            opts: document.getElementById('options-container'),
-            feedback: document.getElementById('feedback'),
-            fbTitle: document.getElementById('fb-title'),
-            fbText: document.getElementById('fb-text'),
-            timerBar: document.getElementById('timer-bar'),
-            timerCont: document.getElementById('timer-cont')
-        },
-        pus: {
-            '5050': document.getElementById('count-5050'),
-            'time': document.getElementById('count-time'),
-            'skip': document.getElementById('count-skip')
-        }
-    },
-
+// --- APP LOGIC ---
+const app = {
+    state: { questions: [], curr: 0, score: 0, timer: null, timeLeft: 30, streak: 0, difficulty: 30, powerUps: { '5050': 2, 'time': 2, 'skip': 2 } },
+    
     init() {
-        this.elements.slider.max = database.length;
-        this.elements.totalDB.innerText = database.length;
-        this.elements.slider.addEventListener('input', (e) => {
-            this.elements.countVal.innerText = e.target.value;
-        });
+        // Elements
+        this.el = {
+            slider: document.getElementById('range-q'),
+            val: document.getElementById('val-q'),
+            total: document.getElementById('total-db'),
+            sStart: document.getElementById('screen-start'),
+            sQuiz: document.getElementById('screen-quiz'),
+            sRes: document.getElementById('screen-result'),
+            timerTxt: document.getElementById('timer-txt'),
+            timerUi: document.getElementById('timer-ui'),
+            score: document.getElementById('score-txt'),
+            streak: document.getElementById('streak-txt'),
+            qTxt: document.getElementById('q-txt'),
+            opts: document.getElementById('opts-grid'),
+            cat: document.getElementById('cat-txt'),
+            fb: document.getElementById('feedback'),
+            fbTitle: document.getElementById('fb-title'),
+            fbMsg: document.getElementById('fb-msg'),
+            finScore: document.getElementById('fin-score'),
+            finAcc: document.getElementById('fin-acc'),
+            finMsg: document.getElementById('fin-msg'),
+            badges: document.getElementById('badges-container'),
+            pus: { '5050': document.getElementById('c-5050'), 'time': document.getElementById('c-time'), 'skip': document.getElementById('c-skip') }
+        };
+
+        // Particles
+        this.initParticles();
+
+        // Setup
+        this.el.total.innerText = db.length;
+        this.el.slider.max = db.length;
+        this.el.slider.oninput = (e) => this.el.val.innerText = e.target.value;
     },
 
-    shuffle(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
-        return array;
+    setDifficulty(mode) {
+        this.state.difficulty = mode === 'easy' ? 45 : 15;
+        // Visual feedback on button press could be added here
+        alert(`تم اختيار الوضع: ${mode === 'easy' ? 'سهل (45ث)' : 'صعب (15ث)'}`);
     },
+
+    shuffle(arr) { return arr.sort(() => Math.random() - 0.5); },
 
     start() {
-        const count = parseInt(this.elements.slider.value);
-        this.state.questions = this.shuffle([...database]).slice(0, count);
-        this.state.currentIdx = 0;
+        const n = parseInt(this.el.slider.value);
+        this.state.questions = this.shuffle([...db]).slice(0, n);
+        this.state.curr = 0;
         this.state.score = 0;
+        this.state.streak = 0;
         this.state.powerUps = { '5050': 2, 'time': 2, 'skip': 2 };
-        this.updatePUUI();
+        this.updatePUs();
 
-        this.elements.screens.start.classList.add('hidden');
-        this.elements.screens.result.classList.add('hidden');
-        this.elements.screens.quiz.classList.remove('hidden');
+        this.el.sStart.classList.add('hidden');
+        this.el.sRes.classList.add('hidden');
+        this.el.sQuiz.classList.remove('hidden');
+        this.el.score.innerText = 0;
+        this.el.streak.innerText = 0;
 
-        this.loadQuestion();
+        this.loadQ();
     },
 
-    loadQuestion() {
-        const q = this.state.questions[this.state.currentIdx];
-        const el = this.elements.quiz;
+    loadQ() {
+        const q = this.state.questions[this.state.curr];
+        this.el.qTxt.innerText = q.q;
+        this.el.cat.innerText = q.c;
+        this.el.fb.classList.remove('show');
+        this.el.opts.innerHTML = '';
+        this.el.opts.style.pointerEvents = 'auto';
 
-        el.score.innerText = this.state.score;
-        el.progress.innerText = `${this.state.currentIdx + 1}/${this.state.questions.length}`;
-        el.cat.innerText = q.c;
-        el.text.innerText = q.q;
-        el.feedback.style.display = 'none';
-        el.opts.innerHTML = '';
-        el.opts.style.pointerEvents = 'auto';
+        // Shuffle Options
+        let opts = q.o.map((txt, i) => ({ txt, isCorrect: i === q.a }));
+        opts = this.shuffle(opts);
 
-        // Shuffle Options Logic
-        let options = q.o.map((txt, i) => ({ txt, isCorrect: i === q.a }));
-        options = this.shuffle(options);
-
-        options.forEach(opt => {
+        opts.forEach(o => {
             const btn = document.createElement('div');
-            btn.className = 'option-card';
-            btn.innerText = opt.txt;
-            btn.onclick = () => this.checkAnswer(opt.isCorrect, btn, q);
-            el.opts.appendChild(btn);
+            btn.className = 'opt-card';
+            btn.innerText = o.txt;
+            btn.onclick = () => this.check(o.isCorrect, btn, q);
+            this.el.opts.appendChild(btn);
         });
 
         this.resetTimer();
@@ -617,121 +687,124 @@ const quizApp = {
 
     resetTimer() {
         clearInterval(this.state.timer);
-        this.state.timeLeft = 30;
-        this.state.isTimeFrozen = false;
-        this.elements.quiz.timerCont.classList.remove('hidden');
-        this.elements.quiz.timerBar.style.width = '100%';
-        this.elements.quiz.timerBar.style.background = 'var(--primary)';
-        
+        this.state.timeLeft = this.state.difficulty;
+        this.updateTimerUI();
+        this.el.timerUi.classList.remove('pulse-timer');
+
         this.state.timer = setInterval(() => {
-            if(this.state.isTimeFrozen) return;
-            
             this.state.timeLeft--;
-            this.elements.quiz.timer.innerText = this.state.timeLeft;
-            const pct = (this.state.timeLeft / 30) * 100;
-            this.elements.quiz.timerBar.style.width = pct + '%';
-
-            if(this.state.timeLeft <= 10) this.elements.quiz.timerBar.style.background = 'var(--danger)';
-
-            if(this.state.timeLeft <= 0) {
+            this.updateTimerUI();
+            
+            if (this.state.timeLeft <= 5) this.el.timerUi.classList.add('pulse-timer');
+            
+            if (this.state.timeLeft <= 0) {
                 clearInterval(this.state.timer);
                 this.timeOut();
             }
         }, 1000);
     },
 
-    checkAnswer(isCorrect, btn, qData) {
-        clearInterval(this.state.timer);
-        this.elements.quiz.opts.style.pointerEvents = 'none'; // Disable clicks
-        this.elements.quiz.feedback.style.display = 'block';
+    updateTimerUI() {
+        this.el.timerTxt.innerText = this.state.timeLeft;
+        const percent = (this.state.timeLeft / this.state.difficulty) * 100;
+        this.el.timerUi.style.background = `conic-gradient(var(--primary) ${percent * 3.6}deg, #e2e8f0 0deg)`;
+    },
 
-        if(isCorrect) {
+    check(isCorrect, btn, qData) {
+        clearInterval(this.state.timer);
+        this.el.opts.style.pointerEvents = 'none';
+        
+        if (isCorrect) {
             btn.classList.add('correct');
-            this.state.score += 10 + Math.floor(this.state.timeLeft / 2);
-            this.elements.quiz.fbTitle.innerText = "إجابة صحيحة! 🎉";
-            this.elements.quiz.fbTitle.style.color = "var(--success)";
-            this.elements.quiz.feedback.style.borderRightColor = "var(--success)";
+            this.state.streak++;
+            const bonus = Math.ceil(this.state.streak / 3) * 5; // Multiplier
+            this.state.score += 10 + bonus + Math.floor(this.state.timeLeft / 2);
+            this.triggerConfetti(btn);
+            this.showFeedback(true);
         } else {
             btn.classList.add('wrong');
-            // Highlight correct answer
-            Array.from(this.elements.quiz.opts.children).forEach(child => {
-                 if(child.innerText === qData.o[qData.a]) child.classList.add('correct');
+            this.state.streak = 0;
+            // Show correct
+            Array.from(this.el.opts.children).forEach(c => {
+                if(c.innerText === qData.o[qData.a]) c.classList.add('correct');
             });
-            this.elements.quiz.fbTitle.innerText = "إجابة خاطئة 😔";
-            this.elements.quiz.fbTitle.style.color = "var(--danger)";
-            this.elements.quiz.feedback.style.borderRightColor = "var(--danger)";
+            this.showFeedback(false);
         }
-
-        // Display Info or Answer
-        const info = qData.i ? qData.i : `الإجابة الصحيحة: ${qData.o[qData.a]}`;
-        this.elements.quiz.fbText.innerText = info;
-        this.elements.quiz.score.innerText = this.state.score;
+        
+        this.el.score.innerText = this.state.score;
+        this.el.streak.innerText = this.state.streak;
     },
 
     timeOut() {
-        this.elements.quiz.opts.style.pointerEvents = 'none';
-        this.elements.quiz.feedback.style.display = 'block';
-        this.elements.quiz.fbTitle.innerText = "انتهى الوقت! ⏰";
-        this.elements.quiz.fbTitle.style.color = "var(--warning)";
+        this.el.opts.style.pointerEvents = 'none';
+        this.state.streak = 0;
+        this.el.streak.innerText = 0;
+        this.showFeedback(false, "انتهى الوقت!");
         
-        const q = this.state.questions[this.state.currentIdx];
-        Array.from(this.elements.quiz.opts.children).forEach(child => {
-             if(child.innerText === q.o[q.a]) child.classList.add('correct');
+        const q = this.state.questions[this.state.curr];
+        Array.from(this.el.opts.children).forEach(c => {
+            if(c.innerText === q.o[q.a]) c.classList.add('correct');
         });
+    },
+
+    showFeedback(isCorrect, customMsg) {
+        const title = isCorrect ? "إجابة ممتازة! 🎉" : (customMsg || "إجابة خاطئة 😔");
+        const color = isCorrect ? "var(--success)" : "var(--danger)";
         
-        this.elements.quiz.fbText.innerText = `الإجابة الصحيحة: ${q.o[q.a]}`;
+        this.el.fbTitle.innerText = title;
+        this.el.fbTitle.style.color = color;
+        this.el.fbMsg.innerText = isCorrect ? `Streak: ${this.state.streak}x` : "ركز في السؤال القادم!";
+        
+        this.el.fb.style.borderRightColor = color;
+        this.el.fb.classList.add('show');
     },
 
     next() {
-        this.state.currentIdx++;
-        if(this.state.currentIdx < this.state.questions.length) {
-            this.loadQuestion();
+        this.state.curr++;
+        if (this.state.curr < this.state.questions.length) {
+            this.loadQ();
         } else {
             this.endGame();
         }
     },
 
+    // Power-Ups Logic
     usePowerUp(type) {
-        if(this.state.powerUps[type] <= 0) return;
+        if (this.state.powerUps[type] <= 0) return;
         
-        const btn = document.getElementById(`pu-${type}`);
+        const q = this.state.questions[this.state.curr];
         
-        if(type === '5050') {
-            const q = this.state.questions[this.state.currentIdx];
-            const opts = Array.from(this.elements.quiz.opts.children);
+        if (type === '5050') {
+            const opts = Array.from(this.el.opts.children);
             let removed = 0;
-            opts.forEach(opt => {
-                if(opt.innerText !== q.o[q.a] && removed < 2) {
-                    opt.classList.add('hidden-opt');
+            opts.forEach(o => {
+                if (o.innerText !== q.o[q.a] && removed < 2) { // Remove 2 wrong answers
+                    o.classList.add('hidden-opt');
                     removed++;
                 }
             });
+        } 
+        else if (type === 'time') {
+            this.state.timeLeft += 15;
+            this.updateTimerUI();
         }
-        else if(type === 'time') {
-            this.state.isTimeFrozen = true;
-            this.elements.quiz.timerBar.style.background = '#3b82f6';
-            setTimeout(() => { 
-                this.state.isTimeFrozen = false; 
-                this.elements.quiz.timerBar.style.background = 'var(--primary)';
-            }, 10000); // Freeze for 10s
-        }
-        else if(type === 'skip') {
+        else if (type === 'skip') {
             clearInterval(this.state.timer);
             this.next();
-            // Decrement manually because function returns early
-            this.state.powerUps[type]--;
-            this.updatePUUI();
+            // Manually reduce count because next() resets UI
+            this.state.powerUps[type]--; 
+            this.updatePUs();
             return;
         }
 
         this.state.powerUps[type]--;
-        this.updatePUUI();
+        this.updatePUs();
     },
 
-    updatePUUI() {
-        this.elements.pus['5050'].innerText = this.state.powerUps['5050'];
-        this.elements.pus['time'].innerText = this.state.powerUps['time'];
-        this.elements.pus['skip'].innerText = this.state.powerUps['skip'];
+    updatePUs() {
+        this.el.pus['5050'].innerText = this.state.powerUps['5050'];
+        this.el.pus['time'].innerText = this.state.powerUps['time'];
+        this.el.pus['skip'].innerText = this.state.powerUps['skip'];
         
         document.getElementById('pu-5050').disabled = this.state.powerUps['5050'] <= 0;
         document.getElementById('pu-time').disabled = this.state.powerUps['time'] <= 0;
@@ -739,23 +812,61 @@ const quizApp = {
     },
 
     endGame() {
-        this.elements.screens.quiz.classList.add('hidden');
-        this.elements.screens.result.classList.remove('hidden');
-        document.getElementById('final-score').innerText = this.state.score;
+        this.el.sQuiz.classList.add('hidden');
+        this.el.sRes.classList.remove('hidden');
         
-        const total = this.state.questions.length * 10; // Approx max base score
-        const pct = (this.state.score / total) * 100;
-        const msg = document.getElementById('final-msg');
+        this.el.finScore.innerText = this.state.score;
+        const acc = Math.round((this.state.score / (this.state.questions.length * 20)) * 100); // Rough accuracy based on max possible score
+        this.el.finAcc.innerText = (acc > 100 ? 100 : acc) + "%";
         
-        if(pct >= 90) { msg.innerText = "أداء أسطوري! أنت خبير AI 🤖"; msg.style.color = "var(--success)"; }
-        else if(pct >= 70) { msg.innerText = "عمل رائع! استمر في التعلم 📚"; msg.style.color = "var(--primary)"; }
-        else { msg.innerText = "لا بأس! المحاولة هي طريق النجاح 💪"; msg.style.color = "var(--warning)"; }
+        let msg = "";
+        if (acc >= 90) msg = "أداء أسطوري! أنت خبير AI 🤖";
+        else if (acc >= 70) msg = "ممتاز! استمر في التعلم 📚";
+        else msg = "حاول مرة أخرى لتحسين مستواك 💪";
+        this.el.finMsg.innerText = msg;
+
+        // Generate Badges
+        this.genBadges(acc);
+    },
+
+    genBadges(acc) {
+        this.el.badges.innerHTML = '';
+        const badges = [
+            { icon: '⚡', name: 'سريع', cond: true }, // Placeholder logic
+            { icon: '🔥', name: 'مشعل', cond: this.state.streak >= 3 },
+            { icon: '🧠', name: 'عبقري', cond: acc >= 90 },
+            { icon: '📚', name: 'مثابر', cond: this.state.questions.length >= 20 }
+        ];
+
+        badges.forEach(b => {
+            const div = document.createElement('div');
+            div.className = `badge-item ${b.cond ? 'unlocked' : ''}`;
+            div.innerHTML = `<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div>`;
+            this.el.badges.appendChild(div);
+        });
+    },
+
+    // Visual Effects (Particles)
+    initParticles() {
+        const bg = document.getElementById('bg-particles');
+        for(let i=0; i<20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (Math.random() * 20 + 5) + 'px';
+            p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(p);
+        }
+    },
+
+    triggerConfetti(btn) {
+        // Simple confetti burst effect could be added here
+        // For brevity in a single file, relying on CSS transitions
     }
 };
 
-// Initialize
-quizApp.init();
-
+app.init();
 </script>
 </body>
 </html>
