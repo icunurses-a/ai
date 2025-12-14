@@ -3,869 +3,457 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>تحدي الذكاء الاصطناعي | AI Gamified Quiz</title>
+    <title>بنك أسئلة الذكاء الاصطناعي (النص الحرفي الكامل)</title>
     <style>
-        :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --accent: #ec4899;
-            --success: #10b981;
-            --danger: #ef4444;
-            --warning: #f59e0b;
-            --text: #1e293b;
-            --glass-bg: rgba(255, 255, 255, 0.85);
-            --glass-border: rgba(255, 255, 255, 0.6);
-        }
-
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
-            overflow: hidden; /* لمنع التمرير مع الخلفية المتحركة */
-            color: var(--text);
-        }
-
-        /* Animated Background Particles */
-        .bg-particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
-        }
-        .particle {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            animation: float 20s infinite linear;
-        }
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-            50% { opacity: 0.5; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
-        }
-
-        /* Glassmorphism Container */
-        .app-container {
-            position: relative;
-            z-index: 1;
-            width: 95%;
-            max-width: 850px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            height: 90vh;
-            max-height: 850px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        /* Screens */
-        .screen {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 30px;
-            text-align: center;
-            overflow-y: auto;
-            width: 100%;
-            opacity: 1;
-            transition: opacity 0.4s ease-in-out;
-        }
-        .hidden { display: none !important; opacity: 0; }
-
-        /* Typography */
-        h1 { 
-            background: linear-gradient(to right, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-        p { color: #64748b; font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; }
-
-        /* Controls */
-        .btn {
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            border-radius: 15px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            margin-top: 15px;
-            width: 100%;
-            max-width: 300px;
-        }
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6); }
-        .btn:active { transform: scale(0.98); }
-
-        /* Circular Timer */
-        .timer-circle {
-            position: relative;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: conic-gradient(var(--primary) 360deg, #e2e8f0 0deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: background 1s linear;
-        }
-        .timer-inner {
-            width: 50px;
-            height: 50px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: var(--text);
-        }
-        .pulse-timer { animation: pulse-red 1s infinite; }
-        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
-
-        /* Quiz Header */
-        .hud {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 25px;
-            background: rgba(255,255,255,0.5);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-        .score-box { text-align: right; }
-        .score-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
-        .score-label { font-size: 0.8rem; color: #64748b; }
+        :root { --primary: #2563eb; --secondary: #10b981; --danger: #ef4444; --text: #1e293b; --bg: #f8fafc; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; min-height: 100vh; padding: 15px; color: var(--text); }
+        .app-container { width: 100%; max-width: 850px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; height: 90vh; max-height: 900px; border: 1px solid #e2e8f0; }
         
-        .streak-bar {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.9rem;
-            color: var(--warning);
-            font-weight: bold;
-        }
+        /* Screens */
+        .screen { flex: 1; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow-y: auto; }
+        .hidden { display: none !important; }
+        
+        /* Typography */
+        h1 { color: var(--primary); font-size: 1.8rem; margin: 0 0 10px 0; }
+        p { color: #64748b; margin-bottom: 20px; line-height: 1.6; }
+        .badge { background: #eff6ff; color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; display: inline-block; }
 
-        /* Power-ups */
-        .powerups { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
-        .pu-btn {
-            background: white;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 8px 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: bold;
-            color: #475569;
-            transition: all 0.2s;
-            position: relative;
-            overflow: hidden;
-        }
-        .pu-btn:hover:not(:disabled) { border-color: var(--secondary); color: var(--secondary); background: #fdf4ff; }
-        .pu-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); }
-        .pu-count { background: var(--secondary); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+        /* Buttons */
+        .btn { background: var(--primary); color: white; border: none; padding: 14px 40px; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 15px; width: 100%; max-width: 300px; }
+        .btn:active { transform: scale(0.98); }
+        
+        /* Quiz Interface */
+        .header { width: 100%; display: flex; justify-content: space-between; padding: 15px 25px; background: #fff; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #64748b; }
+        .q-area { width: 100%; max-width: 700px; text-align: right; margin-top: 10px; }
+        .q-text { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; color: var(--text); line-height: 1.5; }
+        
+        /* Options Grid */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { background: white; border: 2px solid #e2e8f0; padding: 15px; border-radius: 12px; font-size: 1rem; cursor: pointer; transition: 0.2s; text-align: center; color: var(--text); display: flex; align-items: center; justify-content: center; min-height: 60px; font-weight: 500; }
+        .opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
+        .opt-btn.correct { background: #dcfce7 !important; border-color: var(--secondary) !important; color: #065f46; }
+        .opt-btn.wrong { background: #fee2e2 !important; border-color: var(--danger) !important; color: #991b1b; }
+        .opt-btn.disabled { pointer-events: none; opacity: 0.7; }
 
-        /* Question Card */
-        .q-area { width: 100%; flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 0 10px; }
-        .badge-cat { background: #dbeafe; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; align-self: flex-end; margin-bottom: 10px; }
-        .q-text { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 25px; line-height: 1.5; text-align: right; }
-
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; margin-bottom: 20px; }
-        @media (max-width: 650px) { .options-grid { grid-template-columns: 1fr; } }
-
-        .opt-card {
-            background: white;
-            border: 2px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 15px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            position: relative;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 60px;
-        }
-        .opt-card:hover:not(.disabled) { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1); }
-        .opt-card.correct { background: #d1fae5 !important; border-color: var(--success) !important; color: #065f46; }
-        .opt-card.wrong { background: #fee2e2 !important; border-color: var(--danger) !important; color: #991b1b; animation: shake 0.5s; }
-        .opt-card.disabled { pointer-events: none; opacity: 0.8; }
-        .opt-card.hidden-opt { opacity: 0.2; pointer-events: none; }
-
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-
-        /* Feedback & Badges */
-        .feedback-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(255,255,255,0.95);
-            padding: 20px;
-            border-top: 4px solid var(--primary);
-            transform: translateY(100%);
-            transition: transform 0.3s ease-out;
-            z-index: 10;
-            text-align: right;
-        }
-        .feedback-overlay.show { transform: translateY(0); }
-
-        .badges-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
-        .badge-item { background: white; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; width: 80px; display: flex; flex-direction: column; align-items: center; opacity: 0.5; filter: grayscale(1); transition: 0.3s; }
-        .badge-item.unlocked { opacity: 1; filter: grayscale(0); border-color: var(--warning); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); transform: scale(1.1); }
-        .badge-icon { font-size: 2rem; margin-bottom: 5px; }
-        .badge-name { font-size: 0.7rem; font-weight: bold; }
-
-        /* Effects */
-        .particle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
-
+        /* Feedback */
+        .feedback { margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 10px; border-right: 4px solid var(--primary); text-align: right; display: none; }
+        
         /* Slider */
-        .slider-cont { width: 100%; max-width: 400px; background: rgba(255,255,255,0.5); padding: 15px; border-radius: 15px; margin: 20px 0; }
-        input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
-
+        .slider-box { width: 100%; max-width: 400px; margin: 20px 0; background: #f1f5f9; padding: 15px; border-radius: 12px; }
+        input[type=range] { width: 100%; cursor: pointer; }
     </style>
 </head>
 <body>
 
-<div class="bg-particles" id="bg-particles"></div>
-
 <div class="app-container">
-    <canvas id="fireworks" class="particle-canvas"></canvas>
-
-    <div id="screen-start" class="screen">
-        <div style="font-size: 4rem; margin-bottom: 10px; animation: float 3s infinite ease-in-out;">🚀</div>
-        <h1>المرجع الشامل للذكاء الاصطناعي</h1>
-        <p>تحدي شامل يغطي 190+ سؤال من المنهج والواجبات.<br>استخدم وسائل المساعدة، حافظ على سلسلة الإجابات، واجمع الأوسمة!</p>
+    <div id="start-screen" class="screen">
+        <div style="font-size: 3.5rem; margin-bottom: 10px;">📚</div>
+        <h1>بنك أسئلة الذكاء الاصطناعي</h1>
+        <p>يحتوي على كافة الأسئلة (الوحدات + الواجبات) بنصها الحرفي.</p>
         
-        <div class="slider-cont">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;">
-                <span>عدد الأسئلة: <span id="val-q" style="color:var(--primary)">20</span></span>
-                <span style="font-size:0.8rem">الكل (<span id="total-db">0</span>)</span>
+        <div class="slider-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-weight:bold;">
+                <span>عدد الأسئلة: <span id="q-val" style="color:var(--primary)">20</span></span>
+                <span style="font-size:0.8rem; color:#94a3b8;">الكل: <span id="total-db">0</span></span>
             </div>
-            <input type="range" id="range-q" min="5" value="20">
+            <input type="range" id="q-slider" min="5" value="20">
         </div>
 
-        <div style="display:flex; gap:10px; width:100%; max-width:300px;">
-            <button onclick="app.setDifficulty('easy')" class="btn" style="background:#10b981; margin-top:5px; padding:10px;">سهل</button>
-            <button onclick="app.setDifficulty('hard')" class="btn" style="background:#ef4444; margin-top:5px; padding:10px;">صعب</button>
-        </div>
-        <p style="font-size:0.8rem; margin-top:10px; opacity:0.8;">الصعب: 15 ثانية | السهل: 45 ثانية</p>
+        <button onclick="startQuiz()" class="btn">ابدأ الاختبار</button>
     </div>
 
-    <div id="screen-quiz" class="screen hidden" style="padding:0; justify-content:flex-start;">
-        <div class="hud">
-            <div class="timer-circle" id="timer-ui">
-                <div class="timer-inner" id="timer-txt">30</div>
-            </div>
-            <div style="text-align:center;">
-                <div class="streak-bar">🔥 <span id="streak-txt">0</span></div>
-                <div style="font-size:0.8rem; color:#94a3b8;">Streak</div>
-            </div>
-            <div class="score-box">
-                <div class="score-val" id="score-txt">0</div>
-                <div class="score-label">النقاط</div>
-            </div>
+    <div id="quiz-screen" class="screen hidden" style="padding:0; justify-content: flex-start;">
+        <div class="header">
+            <span>النقاط: <span id="score" style="color:var(--primary)">0</span></span>
+            <span><span id="curr">1</span> / <span id="total">20</span></span>
         </div>
-
-        <div class="q-area">
-            <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
-                <div class="powerups">
-                    <button id="pu-5050" class="pu-btn" onclick="app.usePowerUp('5050')">
-                        <span>⚖️ 50:50</span> <div class="pu-count" id="c-5050">2</div>
-                    </button>
-                    <button id="pu-time" class="pu-btn" onclick="app.usePowerUp('time')">
-                        <span>⏳ +وقت</span> <div class="pu-count" id="c-time">2</div>
-                    </button>
-                    <button id="pu-skip" class="pu-btn" onclick="app.usePowerUp('skip')">
-                        <span>⏭️ تخطي</span> <div class="pu-count" id="c-skip">2</div>
-                    </button>
-                </div>
-                <span class="badge-cat" id="cat-txt">عام</span>
-            </div>
-
-            <h2 class="q-text" id="q-txt">السؤال...</h2>
-            <div class="options-grid" id="opts-grid"></div>
-        </div>
-
-        <div class="feedback-overlay" id="feedback">
-            <h3 id="fb-title" style="margin:0 0 5px 0;"></h3>
-            <p id="fb-msg" style="margin:0 0 10px 0; color:#334155; font-size:0.95rem;"></p>
-            <button onclick="app.next()" class="btn" style="margin:0; padding:12px;">استمرار</button>
-        </div>
-    </div>
-
-    <div id="screen-result" class="screen hidden">
-        <div style="font-size: 4rem; margin-bottom: 10px;">🏅</div>
-        <h1>نتائج الأداء</h1>
         
-        <div style="background:white; padding:20px; border-radius:16px; width:100%; border:1px solid #e2e8f0; margin-bottom:20px;">
-            <div style="display:flex; justify-content:space-around; margin-bottom:15px;">
-                <div>
-                    <div style="font-size:0.8rem; color:#64748b;">النقاط</div>
-                    <div style="font-size:1.5rem; font-weight:bold; color:var(--primary);" id="fin-score">0</div>
-                </div>
-                <div>
-                    <div style="font-size:0.8rem; color:#64748b;">الدقة</div>
-                    <div style="font-size:1.5rem; font-weight:bold; color:var(--secondary);" id="fin-acc">0%</div>
+        <div class="screen" style="padding-top:10px;">
+            <div class="q-area">
+                <span id="cat" class="badge">الوحدة</span>
+                <div id="q-text" class="q-text">السؤال...</div>
+                <div id="options" class="options"></div>
+                
+                <div id="feedback" class="feedback">
+                    <h4 id="fb-head" style="margin:0 0 5px 0;"></h4>
+                    <p id="fb-info" style="margin:0; font-size:0.9rem; color:#475569;"></p>
+                    <button onclick="nextQuestion()" class="btn" style="padding:10px; margin-top:10px; font-size:1rem;">التالي ⬅️</button>
                 </div>
             </div>
-            <p id="fin-msg" style="margin:0; font-weight:bold;"></p>
         </div>
-
-        <h3 style="margin:0; color:#475569;">الأوسمة المكتسبة</h3>
-        <div class="badges-grid" id="badges-container">
-            </div>
-
-        <button onclick="location.reload()" class="btn">تحدي جديد 🔄</button>
     </div>
 
+    <div id="result-screen" class="screen hidden">
+        <div style="font-size: 4rem;">🏆</div>
+        <h1>النتيجة النهائية</h1>
+        <div style="font-size: 3rem; font-weight: bold; color: var(--primary); margin: 20px;">
+            <span id="final-score">0</span>
+        </div>
+        <p id="final-msg"></p>
+        <button onclick="location.reload()" class="btn">إعادة المحاولة</button>
+    </div>
 </div>
 
 <script>
-// ==========================================
-// 1. DATA (Full 190+ Questions)
-// ==========================================
+// --- قاعدة البيانات (النص الحرفي من الملفات) ---
 const db = [
     // الوحدة الأولى
-    {q:"التعريف الأشمل للذكاء الاصطناعي؟", o:["معالجة نصوص","محاكاة القدرات المعرفية البشرية","بيانات ضخمة","تخزين"], a:1, c:"الوحدة 1"},
-    {q:"من صاغ مصطلح الذكاء الاصطناعي؟", o:["آلن تورنغ","جون مكارثي","كاسباروف","ألفا غو"], a:1, c:"الوحدة 1"},
-    {q:"من مستويات الذكاء الاصطناعي؟", o:["البشري","التطبيقي","العام (General AI)","الفيزيائي"], a:2, c:"الوحدة 1"},
-    {q:"فرع من فروع الذكاء الاصطناعي؟", o:["هندسة كهربائية","الشبكات العصبية","هندسة مدنية","أحياء"], a:1, c:"الوحدة 1"},
-    {q:"خوارزمية أحدثت نقلة نوعية؟", o:["خطية","الشبكات العصبية العميقة","جداول","متغيرات"], a:1, c:"الوحدة 1"},
-    {q:"متى ظهر الذكاء التوليدي؟", o:["1950-1980","1980-2010","2010-2020","2020-الآن"], a:3, c:"الوحدة 1"},
-    {q:"مجالات استخدام AI؟", o:["اتصالات فقط","تعليم وصحة وطاقة","وراثة","أسلحة"], a:1, c:"الوحدة 1"},
-    {q:"استخدام AI في الأمن؟", o:["تعليم","تعرف على الأشخاص (فيديو)","موسيقى","مقالات"], a:1, c:"الوحدة 1"},
-    {q:"توجه مستقبلي للـ AI؟", o:["تقليل بيانات","توقف خوارزميات","نماذج العمل الكبيرة (LAMS)","قديمة"], a:2, c:"الوحدة 1"},
-    {q:"هدف استراتيجية المملكة؟", o:["مستشفيات","مركز عالمي للبيانات وAI","تقليل إنفاق","منع استثمار"], a:1, c:"الوحدة 1"},
+    { q: "ما التعريف الأشمل للذكاء الاصطناعي كما ورد في المحاضرة؟", o: ["أنظمة قادرة على معالجة النصوص فقط", "برامج تحاكي القدرات المعرفية البشرية كالتعلم وحل المشكلات", "برامج تستخدم البيانات الضخمة فقط", "أجهزة قادرة على تخزين المعلومات"], a: 1, c: "الوحدة 1" },
+    { q: "من هو العالم الذي صاغ مصطلح الذكاء الاصطناعي لأول مرة؟", o: ["آلن تورنغ", "جون مكارثي", "غاري كاسباروف", "ألفا غو"], a: 1, c: "الوحدة 1" },
+    { q: "أي من التالي يُعد من مستويات الذكاء الاصطناعي؟", o: ["الذكاء البشري", "الذكاء التطبيقي", "الذكاء الاصطناعي العام", "الذكاء الفيزيائي"], a: 2, c: "الوحدة 1" },
+    { q: "أي من التخصصات التالية يُعتبر فرعاً من فروع الذكاء الاصطناعي؟", o: ["الهندسة الكهربائية", "الشبكات العصبية", "الهندسة المدنية", "علم الأحياء الجزئي"], a: 1, c: "الوحدة 1" },
+    { q: "أي خوارزمية أحدثت نقلة نوعية كبيرة في تطور الذكاء الاصطناعي؟", o: ["الخوارزميات الخطية", "الشبكات العصبية العميقة", "الجداول الرياضية", "برمجة المتغيرات الرقمية"], a: 1, c: "الوحدة 1" },
+    { q: "أي مرحلة شهدت ظهور الذكاء الاصطناعي التوليدي؟", o: ["1950-1980", "1980-2010", "2010-2020", "2020 - الآن"], a: 3, c: "الوحدة 1" },
+    { q: "أي من القطاعات التالية من ضمن مجالات استخدام الذكاء الاصطناعي؟", o: ["الاتصالات فقط", "التعليم والصحة والطاقة", "الهندسة الوراثية", "صناعة الأسلحة فقط"], a: 1, c: "الوحدة 1" },
+    { q: "أي من التالي يُعد مثالاً على استخدام الذكاء الاصطناعي في الأمن؟", o: ["تحسين جودة التعليم", "التعرف على الأشخاص عبر تحليل الفيديو", "توليد الموسيقى والمؤثرات", "كتابة المقالات الصحفية"], a: 1, c: "الوحدة 1" },
+    { q: "من التوجهات المستقبلية المهمة للذكاء الاصطناعي حسب المحاضرة:", o: ["تقليل الاعتماد على البيانات", "توقف تطوير الخوارزميات", "الاتجاه نحو نماذج العمل الكبيرة (LAMS)", "الاعتماد فقط على الخوارزميات القديمة"], a: 2, c: "الوحدة 1" },
+    { q: "من أهداف الاستراتيجية الوطنية للبيانات والذكاء الاصطناعي في المملكة؟", o: ["زيادة عدد المستشفيات فقط", "جعل المملكة مركزاً عالمياً في تقنيات البيانات والذكاء الاصطناعي", "تقليل الإنفاق على التقنيات الحديثة", "منع الاستثمار التقني في القطاع الخاص"], a: 1, c: "الوحدة 1" },
 
     // الوحدة الثانية
-    {q:"تعريف البيانات؟", o:["معالجة","حقائق أولية غير مفسرة","نتائج","قرارات"], a:1, c:"الوحدة 2"},
-    {q:"بيانات مهيكلة؟", o:["نصوص","صور","جداول وقواعد بيانات","صوت"], a:2, c:"الوحدة 2"},
-    {q:"فرق بيانات ومعلومات؟", o:["بيانات نتائج","معلومات خام","المعلومات بيانات معالجة","نفس الشيء"], a:2, c:"الوحدة 2"},
-    {q:"السرعة (Velocity) تعني؟", o:["تنوع","سرعة الإنتاج والمعالجة","موثوقية","قيمة"], a:1, c:"الوحدة 2"},
-    {q:"الموثوقية (Veracity) تعني؟", o:["حجم","قيمة","دقة وصحة","تنوع"], a:2, c:"الوحدة 2"},
-    {q:"الترميز (Coding)؟", o:["دمج","ترتيب","تحويل نوعي لرقمي","تقسيم"], a:2, c:"الوحدة 2"},
-    {q:"تحليل وصفي؟", o:["تنبؤ","سببي","وصف ما حدث","مقارن"], a:2, c:"الوحدة 2"},
-    {q:"تحليل تنبؤي؟", o:["استكشاف","توقع المستقبل","وصف","مقارنة"], a:1, c:"الوحدة 2"},
-    {q:"أداة تحليل إحصائي؟", o:["Excel","PowerBI","Python/SPSS","Sheets"], a:2, c:"الوحدة 2"},
-    {q:"لضمان جودة التحليل؟", o:["كميات","تجاهل","تنظيف البيانات","مصدر واحد"], a:2, c:"الوحدة 2"},
+    { q: "ما المقصود بالبيانات حسب تعريف المحاضرة؟", o: ["معلومات تمت معالجتها وتفسيرها", "مجموعة من الحقائق الأولية غير المفسرة", "نتائج تحليل الأنظمة الذكية", "قرارات مبنية على المعرفة"], a: 1, c: "الوحدة 2" },
+    { q: "أي من التالي يُعد مثالاً على البيانات المهيكلة؟", o: ["نصوص المقالات", "الصور ومقاطع الصوت", "الجداول وقواعد البيانات", "التسجيلات الصوتية"], a: 2, c: "الوحدة 2" },
+    { q: "ما الفرق الأساسي بين البيانات والمعلومات؟", o: ["البيانات نتائج بينما المعلومات مدخلات", "المعلومات حقائق خام، والبيانات تحليل", "المعلومات بيانات تم معالجتها وتفسيرها", "كلاهما يحمل المعنى نفسه"], a: 2, c: "الوحدة 2" },
+    { q: "أي خصائص البيانات الضخمة تشير إلى سرعة إنتاجها ومعالجتها؟", o: ["التنوع", "السرعة", "الموثوقية", "القيمة"], a: 1, c: "الوحدة 2" },
+    { q: "أي خصائص البيانات الضخمة تتعلق بدقة البيانات وحداثتها؟", o: ["الحجم", "القيمة", "الموثوقية والصحة", "التنوع"], a: 2, c: "الوحدة 2" },
+    { q: "في تنظيم البيانات، ماذا يُقصد بالترميز (Coding)؟", o: ["دمج بيانات متعددة للحصول على بيانات موجزة", "ترتيب البيانات حسب معيار معين", "تحويل البيانات النوعية إلى رموز رقمية", "تقسيم البيانات إلى مجموعات مختلفة"], a: 2, c: "الوحدة 2" },
+    { q: "أي نوع من التحليل يستخدم لوصف ما حدث باستخدام الرسوم البيانية والجداول؟", o: ["التحليل التنبؤي", "التحليل السببي", "التحليل الوصفي", "التحليل المقارن"], a: 2, c: "الوحدة 2" },
+    { q: "أي نوع من التحليل يهدف إلى توقع ما سيحدث بناءً على بيانات سابقة؟", o: ["التحليل الاستكشافي", "التحليل التنبؤي", "التحليل الوصفي", "التحليل المقارن"], a: 1, c: "الوحدة 2" },
+    { q: "أي من الأدوات التالية تستخدم لتحليل البيانات إحصائيًا مثل اختبار الفرضيات؟", o: ["Excel فقط", "أدوات التصور مثل Power BI", "Python (pandas) و SPSS", "Google Sheets"], a: 2, c: "الوحدة 2" },
+    { q: "ما إحدى النصائح التي وردت لضمان جودة تحليل البيانات؟", o: ["جمع البيانات بكميات كبيرة فقط", "تجاهل القيم الناقصة لتسريع التحليل", "تنظيف البيانات والتأكد من خلوها من الأخطاء", "الاعتماد على مصدر واحد فقط للبيانات"], a: 2, c: "الوحدة 2" },
 
     // الوحدة الثالثة
-    {q:"ذكاء اصطناعي ضيق؟", o:["عام","مهمة محددة بدقة","تعلم شامل","بلا بيانات"], a:1, c:"الوحدة 3"},
-    {q:"مثال ذكاء ضيق؟", o:["روبوت بشري","توصيات يوتيوب","مشاعر","حل مشاكل"], a:1, c:"الوحدة 3"},
-    {q:"ذكاء عام (AGI)؟", o:["متاح","أداء أي مهمة كالبشر","محدود","نصي"], a:1, c:"الوحدة 3"},
-    {q:"وظيفة الوكيل الذكي؟", o:["مهمة واحدة","استقبال","إدراك واتخاذ إجراء","تخزين"], a:2, c:"الوحدة 3"},
-    {q:"خاصية الوكيل الذكي؟", o:["أوامر","لا يتعلم","استقلالية وتفكير","نصوص"], a:2, c:"الوحدة 3"},
-    {q:"هدف تعلم الآلة؟", o:["برمجة يدوية","تعلم من البيانات","نصوص","إلغاء بيانات"], a:1, c:"الوحدة 3"},
-    {q:"تعلم موجه (Supervised)؟", o:["صور عشوائية","اختراق","تصنيف إيميل","تقسيم عملاء"], a:2, c:"الوحدة 3"},
-    {q:"تعلم غير موجه؟", o:["مصنفة","بدون تسميات","تنظيف","صوت"], a:1, c:"الوحدة 3"},
-    {q:"تعلم معزز؟", o:["مصنفة","مكافآت وعقوبات","لا بيئة","لا تدريب"], a:1, c:"الوحدة 3"},
-    {q:"تعلم عميق؟", o:["بسيط","شبكات عصبية متعددة الطبقات","لا صور","صغيرة"], a:1, c:"الوحدة 3"},
+    { q: "ما المقصود بالذكاء الاصطناعي الضيق (Narrow AI)؟", o: ["نظام قادر على التفكير العام مثل الإنسان", "نظام يؤدي مهمة محددة بدقة عالية", "نظام قادر على التعلم الذاتي في جميع المجالات", "نظام يعتمد على التجربة فقط دون بيانات"], a: 1, c: "الوحدة 3" },
+    { q: "أي من التالي يمثل مثالا على الذكاء الاصطناعي الضيق؟", o: ["روبوت يفكر كليًا مثل الإنسان", "أنظمة التوصية في يوتيوب", "نظام قادر على فهم المشاعر البشرية بالكامل", "روبوتات تحل جميع المشكلات بدون بيانات"], a: 1, c: "الوحدة 3" },
+    { q: "الذكاء الاصطناعي العام (General AI) يتميز بأنه:", o: ["متاح تجاريًا في جميع الأجهزة", "قادر على أداء أي مهمة فكرية مثل الإنسان", "محدود في قدرته على التعلم", "يستخدم فقط البيانات النصية"], a: 1, c: "الوحدة 3" },
+    { q: "ما وظيفة 'الوكيل الذكي' (Agent) في الذكاء الاصطناعي؟", o: ["تنفيذ مهمة واحدة فقط دون تفاعل", "استقبال البيانات دون اتخاذ قرارات", "إدراك البيئة عبر المستشعرات واتخاذ الإجراءات", "تخزين البيانات فقط"], a: 2, c: "الوحدة 3" },
+    { q: "أي من الخصائص التالية يمتلكها الوكيل الذكي؟", o: ["يعمل فقط بأوامر مباشرة من الإنسان", "لا يستطيع التعاون أو التعلم", "يمتلك الاستقلالية والقدرة على التفكير", "يستخدم البيانات النصية فقط"], a: 2, c: "الوحدة 3" },
+    { q: "ما الهدف الأساسي من التعلم الآلي (Machine Learning)؟", o: ["برمجة الجهاز يدويًا للقيام بكل خطوة", "تمكين الأنظمة من التعلم دون برمجة صريحة", "استخدام البيانات النصية فقط", "إلغاء الحاجة للبيانات الضخمة"], a: 1, c: "الوحدة 3" },
+    { q: "أي من الأمثلة التالية يندرج تحت التعلم الموجه (Supervised Learning)؟", o: ["تنظيم الصور حسب التشابه دون معرفة محتواها", "اكتشاف الاختراقات في الشبكات", "تصنيف البريد الإلكتروني إلى هام وغير هام", "تقسيم العملاء وفق السلوك الشرائي"], a: 2, c: "الوحدة 3" },
+    { q: "التعلم غير الموجه (Unsupervised Learning) يعتمد على:", o: ["بيانات تحتوي على مخرجات صحيحة", "بيانات بدون تسميات أو مخرجات معروفة", "بيانات تم تنظيفها مسبقًا فقط", "بيانات صوتية فقط"], a: 1, c: "الوحدة 3" },
+    { q: "أي من التالي يصف التعلم المعزز (Reinforcement Learning)؟", o: ["يعتمد على بيانات مصنفة بالكامل", "يتعلم من خلال المكافآت والعقوبات", "لا يعتمد على البيئة المحيطة", "لا يتطلب أي تدريب"], a: 1, c: "الوحدة 3" },
+    { q: "ما الميزة الأساسية للتعلم العميق (Deep Learning)؟", o: ["يعتمد على خوارزميات بسيطة جدا", "يستخدم شبكات عصبية متعددة الطبقات لاستخراج الأنماط", "لا يمكنه معالجة الصور أو الأصوات", "يعمل فقط على بيانات صغيرة جدا"], a: 1, c: "الوحدة 3" },
 
     // الوحدة الرابعة
-    {q:"معالجة لغة طبيعية (NLP)؟", o:["صور","فهم لغة بشرية","روبوت","أرقام"], a:1, c:"الوحدة 4"},
-    {q:"الذكاء 'يفهم' اللغة؟", o:["كالبشر","تحليل إحصائي","تخمين","حفظ"], a:1, c:"الوحدة 4"},
-    {q:"خطوة NLP؟", o:["توليد صور","تقطيع (Tokenization)","تصنيف صور","طقس"], a:1, c:"الوحدة 4"},
-    {q:"Word Embeddings؟", o:["صور","تمثيل رقمي للكلمات","ترجمة","حذف"], a:1, c:"الوحدة 4"},
-    {q:"أول خطوة لسؤال؟", o:["إجابة","بحث","تحويل لرقمي","سؤال"], a:2, c:"الوحدة 4"},
-    {q:"أداة سياق؟", o:["Chatbots","BERT","Alexa","Grammarly"], a:1, c:"الوحدة 4"},
-    {q:"Siri تعتمد على؟", o:["صور","NLP صوتي","عام","بيانات"], a:1, c:"الوحدة 4"},
-    {q:"Chatbot؟", o:["ترجمة","نصوص","رد آلي","صور"], a:2, c:"الوحدة 4"},
-    {q:"تحليل مشاعر؟", o:["وجوه","لغة","رأي/نبرة","صور"], a:2, c:"الوحدة 4"},
-    {q:"تجربة شات بوت؟", o:["وعي","تحليل أنماط","لا يرد","لا يتعلم"], a:1, c:"الوحدة 4"},
+    { q: "ما المقصود بمعالجة اللغة الطبيعية (NLP)؟", o: ["تحويل الصور إلى بيانات رقمية", "تمكين الأنظمة الذكية من فهم اللغة البشرية وتحليلها", "تدريب الروبوتات على الحركة", "تحليل البيانات الرقمية فقط"], a: 1, c: "الوحدة 4" },
+    { q: "عندما نقول إن الذكاء الاصطناعي 'يفهم' اللغة، فإن المقصود هو:", o: ["أنه يفهم المعاني كما يفهمها الإنسان تماما", "أنه يعالج اللغة بطرق إحصائية ويستنتج المعنى من الأنماط", "أنه يعتمد على التخمين فقط", "أنه يحفظ الجمل دون تحليل"], a: 1, c: "الوحدة 4" },
+    { q: "أي من الخطوات التالية يُعد جزءًا من تحليل النصوص في NLP؟", o: ["توليد الصور", "تقطيع النص إلى كلمات أو جمل (Tokenization)", "تصنيف الصور", "التنبؤ بالطقس"], a: 1, c: "الوحدة 4" },
+    { q: "ما الهدف من التمثيل العددي للكلمات (Word Embeddings)؟", o: ["تخزين الكلمات في شكل صور", "تمثيل الكلمات بأرقام لفهم العلاقات بينها", "ترجمة النصوص مباشرة", "حذف الكلمات غير المهمة"], a: 1, c: "الوحدة 4" },
+    { q: "في جملة: 'ما هو الطقس في الرياض؟' ما أول خطوة يقوم بها الذكاء الاصطناعي؟", o: ["إصدار الإجابة مباشرة", "البحث في الإنترنت", "تحويل الجملة إلى تمثيل رقمي", "سؤال المستخدم سؤالاً آخر"], a: 2, c: "الوحدة 4" },
+    { q: "أي من الأدوات التالية مختصة بتحليل سياق الكلمات في النصوص؟", o: ["Chatbots", "BERT", "Alexa", "Grammarly"], a: 1, c: "الوحدة 4" },
+    { q: "تطبيقات مثل Siri و Alexa تعتمد على:", o: ["معالجة الصور", "معالجة اللغة الطبيعية للأوامر الصوتية", "الذكاء الاصطناعي العام", "تحليل البيانات الضخمة فقط"], a: 1, c: "الوحدة 4" },
+    { q: "أي من التالي يُعد تطبيقا للدردشة الآلية (Chatbots)؟", o: ["الترجمة الفورية", "كتابة النصوص تلقائيًا", "الرد على استفسارات المستخدمين تلقائيا", "تحليل الصور الطبية"], a: 2, c: "الوحدة 4" },
+    { q: "يُستخدم تحليل المشاعر (Sentiment Analysis) في:", o: ["التعرف على الوجوه", "تحديد لغة النص", "معرفة رأي المستخدم أو نبرة النص", "تحسين جودة الصور"], a: 2, c: "الوحدة 4" },
+    { q: "ما النتيجة الأساسية من التجربة العملية باستخدام أداة الدردشة؟", o: ["الأداة تفهم مثل الإنسان تماما", "الأداة تعتمد على تحليل الأنماط وليست ذات وعي", "الأداة لا تستطيع الرد على الأسئلة", "الأداة غير قادرة على التعلم"], a: 1, c: "الوحدة 4" },
 
     // الوحدة الخامسة
-    {q:"أدوات مرئية؟", o:["أكواد","سحب وإفلات","سحابة","خبرة"], a:1, c:"الوحدة 5"},
-    {q:"رؤية حاسوبية؟", o:["نصوص","تحليل صور وفيديو","ترجمة","كاميرا"], a:1, c:"الوحدة 5"},
-    {q:"هدف رؤية؟", o:["نصوص","معلومات من صور","صوت","إشارات"], a:1, c:"الوحدة 5"},
-    {q:"تطبيق رؤية؟", o:["كلام لنص","تعرف وجوه","إحصاء","موسيقى"], a:1, c:"الوحدة 5"},
-    {q:"أول مرحلة صور؟", o:["خصائص","التقاط","قرار","تصنيف"], a:1, c:"الوحدة 5"},
-    {q:"أداة بلا كود؟", o:["Photoshop","Teachable Machine","Excel","MediaPipe"], a:1, c:"الوحدة 5"},
-    {q:"Teachable Machine صوت؟", o:["وجوه","أصوات","موبايل","نصوص"], a:1, c:"الوحدة 5"},
-    {q:"أداة جسم؟", o:["Embeddings","MediaPipe/PoseNet","Translate","ChatGPT"], a:1, c:"الوحدة 5"},
-    {q:"ميزة No-Code؟", o:["وقت","معقدة","سهلة وسريعة","لا كاميرا"], a:2, c:"الوحدة 5"},
-    {q:"هدف TM تعليم؟", o:["صعوبة","تقليل","تمكين طلاب","مختصين"], a:2, c:"الوحدة 5"},
+    { q: "ما الفكرة الأساسية التي تقوم عليها الأدوات المرئية لتطوير تطبيقات الذكاء الاصطناعي؟", o: ["كتابة أكواد برمجية معقدة", "استخدام أسلوب السحب والإفلات لبناء النماذج", "الاعتماد فقط على الأنظمة السحابية", "ضرورة امتلاك خبرة كبيرة في البرمجة"], a: 1, c: "الوحدة 5" },
+    { q: "ما المقصود بالرؤية الحاسوبية كما ورد في المحاضرة؟", o: ["قدرة الحاسوب على تحليل البيانات النصية", "قدرة الحاسوب على تحليل الصور والفيديو لتفسير محتواها", "قدرة الذكاء الاصطناعي على ترجمة النصوص", "قدرة الأنظمة على تشغيل الكاميرا فقط"], a: 1, c: "الوحدة 5" },
+    { q: "أي من التالي يُعد أحد الأهداف الأساسية للرؤية الحاسوبية؟", o: ["تحسين جودة النصوص", "استخلاص المعلومات من الصور", "توليد الصوت البشري", "معالجة الإشارات الرقمية فقط"], a: 1, c: "الوحدة 5" },
+    { q: "أي مثال من الأمثلة التالية يُعد من تطبيقات الرؤية الحاسوبية؟", o: ["تحويل الكلام إلى نص", "التعرف على الوجوه لفتح الهاتف", "تحليل البيانات الإحصائية", "تسجيل الأصوات وتحويلها إلى موسيقى"], a: 1, c: "الوحدة 5" },
+    { q: "ما أول مرحلة من مراحل تحليل الصور كما ذكرت في المحاضرة؟", o: ["اكتشاف الخصائص", "الالتقاط باستخدام الكاميرا", "اتخاذ القرار", "التصنيف"], a: 1, c: "الوحدة 5" },
+    { q: "من الأدوات المقترحة للتعرف على الصور بدون برمجة:", o: ["Photoshop", "Teachable Machine", "Excel", "MediaPipe فقط"], a: 1, c: "الوحدة 5" },
+    { q: "ما الوظيفة الأساسية لـ Teachable Machine (Sound Project)؟", o: ["التعرف على تعبيرات الوجه", "التعرف على الأصوات مثل التصفيق أو الأوامر الصوتية", "إنشاء تطبيقات موبايل", "تحليل النصوص الطويلة"], a: 1, c: "الوحدة 5" },
+    { q: "أي من الأدوات التالية تُستخدم للتعرف على أوضاع الجسم والحركة؟", o: ["Word Embeddings", "PoseNet و MediaPipe", "Google Translate", "ChatGPT فقط"], a: 1, c: "الوحدة 5" },
+    { q: "من مميزات أدوات التطوير بدون برمجة كما ورد في المحاضرة:", o: ["تحتاج وقتا طويلاً للتدريب", "معقدة وتتطلب خبرة تقنية كبيرة", "سهلة الاستخدام وتُدرّب النموذج خلال دقائق", "لا تدعم الكاميرا أو الميكروفون"], a: 2, c: "الوحدة 5" },
+    { q: "ما الهدف من استخدام منصات مثل Teachable Machine في التعليم؟", o: ["زيادة صعوبة مشاريع الطلاب", "تقليل التفاعل داخل الحصة", "تمكين الطلاب من بناء مشاريع ذكاء اصطناعي بسهولة", "جعل الذكاء الاصطناعي متاحا فقط للمتخصصين"], a: 2, c: "الوحدة 5" },
 
     // الوحدة السادسة
-    {q:"توليدي (Generative)؟", o:["تحليل","إنشاء محتوى","تسريع","يدوي"], a:1, c:"الوحدة 6"},
-    {q:"مبدأ توليدي؟", o:["قواعد","تعلم عميق","لا بيانات","نصوص"], a:1, c:"الوحدة 6"},
-    {q:"ميزة توليدي؟", o:["تنبؤ","ابتكار","تصنيف","بسيط"], a:1, c:"الوحدة 6"},
-    {q:"خاصية توليدي؟", o:["صعوبة","محدودية","تنوع","نوع واحد"], a:2, c:"الوحدة 6"},
-    {q:"برومبت (Prompt)؟", o:["برنامج","أوامر مستخدم","نموذج","خوارزمية"], a:1, c:"الوحدة 6"},
-    {q:"جودة برومبت؟", o:["لا تؤثر","زمن","تحسن مخرجات","سرعة"], a:2, c:"الوحدة 6"},
-    {q:"أحادي الصيغة؟", o:["متعدد","يدوي","نوع واحد","صوت"], a:2, c:"الوحدة 6"},
-    {q:"متعدد الصيغ؟", o:["نص فقط","نص لصورة","جداول","أرقام"], a:1, c:"الوحدة 6"},
-    {q:"فائدة توليدي؟", o:["نفقات","تقليل إبداع","إنتاجية","صعوبة"], a:2, c:"الوحدة 6"},
-    {q:"خطر توليدي؟", o:["تحليل","هلوسة","نصوص","تخزين"], a:1, c:"الوحدة 6"},
+    { q: "ما التعريف الأدق للذكاء الاصطناعي التوليدي كما ورد في المحاضرة؟", o: ["نظام يقوم فقط بتحليل البيانات دون إنتاج محتوى", "تقنية تنشئ محتوى جديد اعتمادًا على تعلم الأنماط من البيانات", "خوارزمية لتسريع معالجة النصوص فقط", "نموذج يعتمد على البرمجة اليدوية لإنتاج المخرجات"], a: 1, c: "الوحدة 6" },
+    { q: "أي من الخيارات يمثل أحد المبادئ الأساسية لعمل الذكاء الاصطناعي التوليدي؟", o: ["الاعتماد على قواعد ثابتة", "استخدام الشبكات العصبية والتعلم العميق", "عدم الحاجة لبيانات تدريب", "العمل فقط في مجال النصوص"], a: 1, c: "الوحدة 6" },
+    { q: "أي من التالي يميز الذكاء الاصطناعي التوليدي عن الذكاء الاصطناعي التقليدي؟", o: ["التركيز على التنبؤ أكثر من الإنشاء", "القدرة على إنشاء محتوى جديد مبتكر", "أنه محدود بالتصنيف فقط", "يعمل بدون خوارزميات معقدة"], a: 1, c: "الوحدة 6" },
+    { q: "من خصائص الذكاء الاصطناعي التوليدي بحسب المحاضرة:", o: ["صعوبة الاستخدام", "محدودية الإبداع", "تنوع المخرجات وسهولة التكييف", "أنه يناسب نوعًا واحدًا من البيانات فقط"], a: 2, c: "الوحدة 6" },
+    { q: "ما المقصود بالبروميت (Prompt)؟", o: ["برنامج لتحليل البيانات", "الأوامر أو المدخلات التي يقدمها المستخدم للنموذج", "نموذج برمجي لتدريب الذكاء الاصطناعي", "خوارزمية لتقييم جودة المخرجات"], a: 1, c: "الوحدة 6" },
+    { q: "ما أهمية جودة البروميت حسب ما ورد في المحاضرة؟", o: ["لا تؤثر على المخرجات", "تقلل من زمن التشغيل فقط", "كلما كان أوضح وأدق زادت جودة المخرجات", "تؤثر على سرعة الجهاز فقط"], a: 2, c: "الوحدة 6" },
+    { q: "النماذج أحادية الصيغة (Unimodal Models) تتعامل مع:", o: ["عدة صيغ بيانات مختلفة", "نصوص فقط بطريقة يدوية", "نوع واحد من البيانات وتنتج مخرجات من نفس النوع", "بيانات صوتية فقط"], a: 2, c: "الوحدة 6" },
+    { q: "أي مما يلي يُعد مثالاً على النماذج متعددة الصيغ (Multimodal Models)؟", o: ["نموذج يتعامل مع النصوص فقط", "نموذج يقبل نصا ويولد صورة", "نموذج يعمل على جداول البيانات فقط", "نموذج للتصنيف القائم على الأرقام"], a: 1, c: "الوحدة 6" },
+    { q: "أي من التالي يُعد من فوائد الذكاء الاصطناعي التوليدي حسب المحاضرة؟", o: ["زيادة النفقات التشغيلية", "تقليل الإبداع", "تحسين الإنتاجية ورفع الكفاءة", "صعوبة تخصيص الخدمات"], a: 2, c: "الوحدة 6" },
+    { q: "أي من المخاطر التقنية التي ذكرت حول الذكاء الاصطناعي التوليدي؟", o: ["ضعف قدرته على تحليل البيانات", "'الهلوسة' وإنتاج معلومات غير دقيقة", "عدم القدرة على معالجة النصوص", "ضعف في تخزين البيانات"], a: 1, c: "الوحدة 6" },
 
     // الوحدة السابعة
-    {q:"هندسة أوامر؟", o:["خوارزمية","صياغة مدخلات","بيانات","أكواد"], a:1, c:"الوحدة 7"},
-    {q:"أمر واضح؟", o:["جودة أقل","أخطاء","دقة أعلى","لا تأثير"], a:2, c:"الوحدة 7"},
-    {q:"هدف هندسة؟", o:["برمجة","تحسين مخرجات","جمع","تسريع"], a:1, c:"الوحدة 7"},
-    {q:"عناصر أمر؟", o:["تعقيد","هدف/وضوح","سرعة","بيانات"], a:1, c:"الوحدة 7"},
-    {q:"تحدي أوامر؟", o:["إفراط","وضوح","غموض","تحديد"], a:2, c:"الوحدة 7"},
-    {q:"تعيين شخصية؟", o:["جمالية","تحديد أسلوب","تسريع","تجنب"], a:1, c:"الوحدة 7"},
-    {q:"رموز تحديد؟", o:["إخفاء","تزيين","فصل تعليمات","تسريع"], a:2, c:"الوحدة 7"},
-    {q:"تنسيق مخرجات؟", o:["حجم","بلا","تنظيم","منع"], a:2, c:"الوحدة 7"},
-    {q:"أمر أدبي؟", o:["ترجمة","كود","شعر","قائمة"], a:2, c:"الوحدة 7"},
-    {q:"مهارة هندسة؟", o:["تنفيذ","تجريب وتعديل","نماذج","لغة"], a:1, c:"الوحدة 7"},
+    { q: "ما المقصود بالأوامر (Prompts) كما ورد في المحاضرة؟", o: ["خوارزميات تقوم بتحليل البيانات فقط", "تعليمات يقدمها المستخدم لتوجيه نموذج الذكاء الاصطناعي", "بيانات تدريب جاهزة داخل النظام", "أكواد برمجية تستخدم في تطوير النماذج"], a: 1, c: "الوحدة 7" },
+    { q: "كلما كان الأمر التوجيهي أكثر وضوحًا وتفصيلا...", o: ["قلت جودة المخرجات", "ازدادت احتمالية حدوث الأخطاء", "زادت جودة النتائج ودقتها", "لم يتأثر النموذج"], a: 2, c: "الوحدة 7" },
+    { q: "تعريف هندسة الأوامر يشير إلى أنها عملية تهدف إلى:", o: ["برمجة النموذج من البداية", "صياغة أوامر واضحة للحصول على أفضل المخرجات", "جمع البيانات وتخزينها", "تحسين سرعة معالجة الذكاء الاصطناعي"], a: 1, c: "الوحدة 7" },
+    { q: "من العناصر الأساسية لهندسة الأوامر:", o: ["التعقيد - الطول - تعدد المهام", "الهدف - الوضوح - السياق", "السرعة - الذاكرة - الدقة", "البيانات - النماذج - الأكواد"], a: 1, c: "الوحدة 7" },
+    { q: "أي من التالي يُعد تحديًا شائعًا في صياغة الأوامر؟", o: ["الإفراط في تحديد السياق", "وضوح الفكرة بنسبة عالية", "استخدام عبارات غامضة تؤدي لنتائج غير دقيقة", "تحديد الهدف بدقة"], a: 2, c: "الوحدة 7" },
+    { q: "ما فائدة تعيين شخصية النموذج (Role Assignment)؟", o: ["إضافة جمالية للكتابة", "تحديد أسلوب استجابة الذكاء الاصطناعي بما يتناسب مع المهمة", "تسريع زمن الاستجابة", "تجنب استخدام الأمثلة"], a: 1, c: "الوحدة 7" },
+    { q: "استخدام رموز التحديد مثل « \" \" » أو « <> » يساعد على:", o: ["إخفاء المعلومات عن النموذج", "تزيين النصوص فقط", "تحديد النصوص أو التعليمات التي يجب التركيز عليها", "تسريع زمن توليد المخرجات"], a: 2, c: "الوحدة 7" },
+    { q: "ما الهدف من طلب 'تنسيق المخرجات بتنظيم معين' (Structured Output)؟", o: ["زيادة حجم النص", "إجبار النموذج على الكتابة دون تنسيق", "جعل النتائج تأتي في هيئة منظمة مثل جدول أو قائمة", "منع النموذج من استخدام القوالب"], a: 2, c: "الوحدة 7" },
+    { q: "أي من الأمثلة في المحاضرة يوضح أمرًا توجيهيا لإنشاء نص أدبي؟", o: ["ترجمة جملة", "كتابة كود بايثون", "كتابة بيت شعر عن الطبيعة", "تجهيز قائمة وجبات"], a: 2, c: "الوحدة 7" },
+    { q: "تشير المحاضرة إلى أن هندسة الأوامر مهارة تعتمد على:", o: ["التنفيذ بدون تدريب", "التجريب والتعديل المستمر لتحسين النتائج", "استخدام نماذج متعددة في وقت واحد", "تغيير لغة النظام فقط"], a: 1, c: "الوحدة 7" },
 
     // الوحدة الثامنة
-    {q:"هدف تعليمي؟", o:["استبدال","تخصيص","أعباء","تقليل"], a:1, c:"الوحدة 8"},
-    {q:"مستفيد أول؟", o:["شركات","طلاب","حكومة","مكتبة"], a:1, c:"الوحدة 8"},
-    {q:"بحث علمي؟", o:["فيديو","تحليل بيانات","ألعاب","موسيقى"], a:1, c:"الوحدة 8"},
-    {q:"مكان استخدام؟", o:["مدارس","شامل","مختبر","شركة"], a:1, c:"الوحدة 8"},
-    {q:"وقت استخدام؟", o:["حصة","قبل/أثناء/بعد","بداية","تصحيح"], a:1, c:"الوحدة 8"},
-    {q:"أداة بحث؟", o:["Duolingo","Scholar Semantic","Zoom","ClassPoint"], a:1, c:"الوحدة 8"},
-    {q:"لماذا AI تعليم؟", o:["تكلفة","جودة ووقت","حد","إبطاء"], a:1, c:"الوحدة 8"},
-    {q:"ميزة مهارات؟", o:["ضعف","تدريب مخصص","اعتماد","تكلفة"], a:1, c:"الوحدة 8"},
-    {q:"تحدي تعليم؟", o:["تسريع","نقص تفاعل بشري","إبداع","سهولة"], a:1, c:"الوحدة 8"},
-    {q:"تطبيق تعليمي؟", o:["أزياء","Math Thinkster","فيديو","موسيقى"], a:1, c:"الوحدة 8"},
+    { q: "ما الهدف الأساسي من استخدام الذكاء الاصطناعي في قطاع التعليم؟", o: ["استبدال دور المعلم", "تسريع التعلم وتخصيص المحتوى لكل طالب", "زيادة الأعباء الإدارية على المؤسسات", "تقليل عدد المواد التعليمية"], a: 1, c: "الوحدة 8" },
+    { q: "من المستفيد الأول من استخدام الذكاء الاصطناعي في التعليم؟", o: ["الشركات التقنية", "الطلاب", "الحكومات", "المكتبات الجامعية"], a: 1, c: "الوحدة 8" },
+    { q: "أي من التالي يُعد أحد استخدامات الذكاء الاصطناعي في البحث العلمي؟", o: ["تحسين جودة الفيديو", "تحليل البيانات الضخمة بسرعة", "تصميم الألعاب الإلكترونية", "إنشاء الموسيقى"], a: 1, c: "الوحدة 8" },
+    { q: "أين يستخدم الذكاء الاصطناعي في التعليم والبحث العلمي؟", o: ["فقط في المدارس الحكومية", "في الصفوف، الجامعات، المختبرات، والمنصات التعليمية", "في المختبرات فقط", "في الشركات الخاصة فقط"], a: 1, c: "الوحدة 8" },
+    { q: "متى يستخدم الذكاء الاصطناعي في العملية التعليمية؟", o: ["فقط أثناء الحصة", "قبل وأثناء وبعد عملية التعلم", "في بداية العام الدراسي فقط", "عند تصحيح الاختبارات دون غيره"], a: 1, c: "الوحدة 8" },
+    { q: "أي من الأدوات التالية تعد مثالا على استخدام الذكاء الاصطناعي في البحث العلمي؟", o: ["Duolingo", "Scholar Semantic", "Zoom", "Class Point"], a: 1, c: "الوحدة 8" },
+    { q: "لماذا نستخدم الذكاء الاصطناعي في التعلم والبحث؟", o: ["لزيادة التكاليف التشغيلية", "لأنه يوفر الوقت ويحسن الجودة والدقة", "لأنه يحد من الوصول إلى المعرفة", "لأنه يبطئ عملية التعلم"], a: 1, c: "الوحدة 8" },
+    { q: "أي من التالي يُعد من مزايا الذكاء الاصطناعي في تطوير المهارات؟", o: ["ضعف التفاعل الإنساني", "تقديم تدريبات مخصصة حسب مستوى المتعلم", "الاعتماد الكامل على التقنية", "ارتفاع التكلفة دائما"], a: 1, c: "الوحدة 8" },
+    { q: "أي من التحديات المذكورة في المحاضرة لاستخدام الذكاء الاصطناعي في التعليم؟", o: ["تسريع التعلم", "نقص التفاعل البشري", "زيادة الإبداع لدى الطلاب", "سهولة الوصول للمصادر"], a: 1, c: "الوحدة 8" },
+    { q: "أي من الأمثلة تعتبر تطبيقا واقعيًا لاستخدام الذكاء الاصطناعي في التعليم؟", o: ["برنامج لتصميم الأزياء", "تطبيق Math Thinkster لمتابعة تفكير الطالب", "منصة لتحرير الفيديو", "برنامج للموسيقى الرقمية"], a: 1, c: "الوحدة 8" },
 
     // الوحدة التاسعة
-    {q:"هدف حج؟", o:["موظفين","تسهيل مناسك","تقليل تقنية","إلغاء"], a:1, c:"الوحدة 9"},
-    {q:"تقنية حشود؟", o:["ورق","كاميرات ذكية","صوت","تنظيف"], a:1, c:"الوحدة 9"},
-    {q:"فائدة حاج؟", o:["مالية","إرشاد فوري","نوم","منع"], a:1, c:"الوحدة 9"},
-    {q:"أمن حج؟", o:["مداخل","تنبؤ ازدحام","منع خرائط","استبدال"], a:1, c:"الوحدة 9"},
-    {q:"تطبيق حج؟", o:["صور","نسك","موسيقى","فيديو"], a:1, c:"الوحدة 9"},
-    {q:"مستخدم نقل؟", o:["مصانع","سائق","أطفال","تلفاز"], a:1, c:"الوحدة 9"},
-    {q:"سيارات ذكية؟", o:["صور","كبح تلقائي","فيديو","موسيقى"], a:1, c:"الوحدة 9"},
-    {q:"مكان نقل؟", o:["قطار","شامل","مدارس","منزل"], a:1, c:"الوحدة 9"},
-    {q:"سبب نقل ذكي؟", o:["زحام","سلامة","تحسين مرور","إلغاء"], a:2, c:"الوحدة 9"},
-    {q:"عيب نقل؟", o:["استجابة","تلوث","أعطال","وقت"], a:2, c:"الوحدة 9"},
+    { q: "ما الهدف الأساسي من استخدام الذكاء الاصطناعي في الحج والعمرة؟", o: ["زيادة عدد الموظفين البشريين", "تحسين تجربة الحجاج وتسهيل أداء المناسك", "تقليل استخدام الأجهزة التقنية", "إلغاء دور المنظمات الحكومية"], a: 1, c: "الوحدة 9" },
+    { q: "أي من التقنيات التالية تستخدم في إدارة الحشود داخل الحرمين؟", o: ["خرائط ورقية", "كاميرات ذكية وتحليل كثافة الزوار", "أجهزة تسجيل صوتي", "روبوتات تنظيف فقط"], a: 1, c: "الوحدة 9" },
+    { q: "ما الفائدة الأساسية للمستخدم (للحجاج والمعتمرين) وفق الوحدة؟", o: ["إجراء معاملات مالية", "إرشاد فوري بلغات متعددة", "تنظيم أوقات النوم", "منع دخول الأطفال للحرم"], a: 1, c: "الوحدة 9" },
+    { q: "الجهات الأمنية تستخدم الذكاء الاصطناعي في الحج والعمرة من أجل:", o: ["زيادة عدد المداخل", "التعرف على المفقودين والتنبؤ بأماكن الازدحام", "منع استخدام الخرائط الذكية", "استبدال الدوريات الأمنية بالكامل"], a: 1, c: "الوحدة 9" },
+    { q: "من أمثلة التطبيقات الذكية في الحج والعمرة:", o: ["تطبيقات تحرير الصور", "تطبيق 'نسك' لتنظيم المواعيد والمسارات", "تطبيق للموسيقى", "تطبيق لتعديل الفيديوهات"], a: 1, c: "الوحدة 9" },
+    { q: "من يستخدم الذكاء الاصطناعي في قطاع النقل بشكل مباشر؟", o: ["المصانع فقط", "السائقون والركاب", "الأطفال", "القنوات التلفزيونية"], a: 1, c: "الوحدة 9" },
+    { q: "أي من الأمثلة التالية يُعد مثالاً على استخدام الذكاء الاصطناعي في السيارات؟", o: ["تحرير الصور", "الكبح التلقائي وتنبيه الخروج عن المسار", "تحويل النص إلى فيديو", "إنشاء الموسيقى"], a: 1, c: "الوحدة 9" },
+    { q: "أين يستخدم الذكاء الاصطناعي في النقل كما وصف المحاضر؟", o: ["فقط في القطارات", "في المدن والطرق السريعة والمطارات والموانئ", "في المدارس", "في المنازل فقط"], a: 1, c: "الوحدة 9" },
+    { q: "أحد الأسباب الرئيسية لاستخدام الذكاء الاصطناعي في النقل هو:", o: ["زيادة الزحام", "تقليل السلامة", "تحسين حركة المرور واتخاذ قرارات ذكية", "إلغاء استخدام الإشارات الضوئية"], a: 2, c: "الوحدة 9" },
+    { q: "من عيوب استخدام الذكاء الاصطناعي في النقل:", o: ["تحسين الاستجابة للحوادث", "انخفاض التلوث", "مخاطر الأعطال التقنية أو القرارات غير المتوقعة", "تقليل وقت الوصول"], a: 2, c: "الوحدة 9" },
 
     // الوحدة العاشرة
-    {q:"هدف صحي؟", o:["مالية","تشخيص دقيق","تقليل أجهزة","استبدال"], a:1, c:"الوحدة 10"},
-    {q:"مثال تشخيص؟", o:["صوت","تحليل أشعة","أفلام","أغاني"], a:1, c:"الوحدة 10"},
-    {q:"مستفيد صحي؟", o:["مرضى","ممرض","الجميع","ألعاب"], a:2, c:"الوحدة 10"},
-    {q:"مكان صحي؟", o:["بحث","قطاع طبي","سينما","ألعاب"], a:1, c:"الوحدة 10"},
-    {q:"وقت صحي؟", o:["مرض","علاج","مستمر","جراحة"], a:2, c:"الوحدة 10"},
-    {q:"ميزة صحية؟", o:["أخطاء","تكلفة","دقة","عدم متابعة"], a:2, c:"الوحدة 10"},
-    {q:"يوتيوب؟", o:["مباني","توصية محتوى","سكر","أدوية"], a:1, c:"الوحدة 10"},
-    {q:"ميزة ترفيه؟", o:["فقدان","جودة","تكلفة","دقة"], a:1, c:"الوحدة 10"},
-    {q:"توليد صور؟", o:["Spotify","DALL-E","Netflix","ChatGPT"], a:1, c:"الوحدة 10"},
-    {q:"عيب إبداع؟", o:["تسريع","أفكار","نقص روح","تصميم"], a:2, c:"الوحدة 10"},
+    { q: "ما الهدف الأساسي من استخدام الذكاء الاصطناعي في قطاع الصحة؟", o: ["زيادة الأعباء المالية", "تحسين التشخيص وتقديم رعاية صحية أدق", "تقليل استخدام الأجهزة الطبية", "استبدال الأطباء بالكامل"], a: 1, c: "الوحدة 10" },
+    { q: "أي من الأمثلة التالية يُعد استخدامًا للذكاء الاصطناعي في تشخيص الأمراض؟", o: ["تحسين جودة الصوت", "تحليل صور الأشعة لاكتشاف الأورام", "كتابة سيناريوهات الأفلام", "التوصية بالأغاني"], a: 1, c: "الوحدة 10" },
+    { q: "من المستفيد من الذكاء الاصطناعي في الصحة حسب المحاضرة؟", o: ["المرضى فقط", "الممرضون فقط", "المرضى، الأطباء، المستشفيات، وشركات التأمين", "شركات الألعاب الإلكترونية"], a: 2, c: "الوحدة 10" },
+    { q: "أين يستخدم الذكاء الاصطناعي داخل قطاع الصحة؟", o: ["فقط في المراكز البحثية", "في المستشفيات، المختبرات، المنازل، شركات الأدوية", "في السينما والمونتاج", "في محركات الألعاب"], a: 1, c: "الوحدة 10" },
+    { q: "متى يستخدم الذكاء الاصطناعي في الرعاية الصحية؟", o: ["فقط أثناء المرض", "فقط بعد العلاج", "قبل المرض، أثناء التشخيص، خلال العلاج، وبعده", "بعد العمليات الجراحية فقط"], a: 2, c: "الوحدة 10" },
+    { q: "أي من المزايا التالية تعد من مزايا الذكاء الاصطناعي في الصحة؟", o: ["زيادة الأخطاء الطبية", "ارتفاع التكلفة التشغيلية دائمًا", "تسريع التشخيص وتحسين دقة القرار", "عدم القدرة على متابعة المرضى"], a: 2, c: "الوحدة 10" },
+    { q: "في مجال الترفيه، ما استخدام الذكاء الاصطناعي في منصات مثل YouTube؟", o: ["تصميم المباني", "اقتراح المحتوى وتحليل سلوك المشاهدة", "مراقبة السكر في الدم", "تطوير الأدوية"], a: 1, c: "الوحدة 10" },
+    { q: "أي من التالي يعد من مزايا الذكاء الاصطناعي في الترفيه؟", o: ["فقدان العنصر الإنساني", "تحسين جودة الصوت والصورة تلقائيا", "رفع تكلفة الإنتاج", "تقليل دقة المحتوى"], a: 1, c: "الوحدة 10" },
+    { q: "في مجال الإبداع، أي من الأدوات تساعد على توليد صور فنية من نص مكتوب؟", o: ["Spotify", "DALL-E", "Netflix", "ChatGPT فقط"], a: 1, c: "الوحدة 10" },
+    { q: "من عيوب استخدام الذكاء الاصطناعي في الإبداع والابتكار حسب المحاضرة؟", o: ["تسريع عمليات الإبداع", "القدرة على تقديم أفكار جديدة", "احتمال التحيز ونقص الروح الإنسانية", "تحسين جودة التصميم"], a: 2, c: "الوحدة 10" },
 
     // الوحدة 11
-    {q:"هدف تطبيقات؟", o:["بيانات","تطبيق قرار","استبدال","إلغاء"], a:1, c:"الوحدة 11"},
-    {q:"تنقيب بيانات؟", o:["تخزين","اكتشاف أنماط","حذف","برنامج"], a:1, c:"الوحدة 11"},
-    {q:"مراحل تنقيب؟", o:["واجهة","فهم/إعداد","أسعار","براءة"], a:1, c:"الوحدة 11"},
-    {q:"فهم بيانات؟", o:["تدريب","توصيف","نشر","اختبار"], a:1, c:"الوحدة 11"},
-    {q:"إعداد بيانات؟", o:["واجهة","تنظيف","إعلان","نشر"], a:1, c:"الوحدة 11"},
-    {q:"نمذجة؟", o:["حجم","بناء نموذج","واجهة","ميزانية"], a:1, c:"الوحدة 11"},
-    {q:"بعد تدريب؟", o:["اختيار","تقييم","تنظيف","جمع"], a:1, c:"الوحدة 11"},
-    {q:"اختيار تطبيق؟", o:["دليل","هدف/بيانات","كهرباء","موظفين"], a:1, c:"الوحدة 11"},
-    {q:"تدريب بلا كود؟", o:["Excel","Teachable Machine","PPT","Zoom"], a:1, c:"الوحدة 11"},
-    {q:"متابعة؟", o:["إيقاف","تحديث","صلاحيات","حذف"], a:1, c:"الوحدة 11"},
+    { q: "ما الهدف الأساسي من بناء تطبيقات الذكاء الاصطناعي كما ورد في المحاضرة؟", o: ["زيادة حجم البيانات فقط", "الانتقال من فكرة المشروع إلى تطبيق فعلي يساعد في اتخاذ القرار", "استبدال جميع الأنظمة التقليدية", "إلغاء الحاجة لتحليل البيانات"], a: 1, c: "الوحدة 11" },
+    { q: "ما المقصود بالتنقيب عن البيانات (Data Mining)؟", o: ["تخزين البيانات بأكبر كمية ممكنة", "تحليل البيانات لاكتشاف الأنماط المفيدة للتنبؤ واتخاذ القرار", "حذف البيانات غير المستخدمة", "كتابة برنامج لإدارة البيانات"], a: 1, c: "الوحدة 11" },
+    { q: "أي من الخطوات التالية تعد من مراحل التنقيب عن البيانات؟", o: ["بناء واجهات التطبيقات", "فهم المشكلة - فهم البيانات - إعداد البيانات", "وضع الأسعار للخدمات", "تسجيل براءات الاختراع"], a: 1, c: "الوحدة 11" },
+    { q: "في مرحلة فهم البيانات، أي من التالي يُعد جزءا من العملية؟", o: ["إنشاء نموذج التدريب مباشرة", "توصيف البيانات وجودتها", "نشر النموذج", "اختبار المستخدمين للنظام"], a: 1, c: "الوحدة 11" },
+    { q: "في مرحلة إعداد وتجهيز البيانات يتم:", o: ["بناء واجهة التطبيق", "اختيار المتغيرات وصياغتها وتوحيد مصادر البيانات", "الإعلان عن التطبيق", "نشر النموذج بين المستخدمين"], a: 1, c: "الوحدة 11" },
+    { q: "الهدف من مرحلة النمذجة (Model Building) هو:", o: ["تقليل حجم البيانات فقط", "بناء نموذج قادر على التنبؤ أو اكتشاف الأنماط", "تصميم واجهة مستخدم", "اختيار ميزانية المشروع"], a: 1, c: "الوحدة 11" },
+    { q: "أي من المراحل التالية تأتي في دورة حياة مشروع الذكاء الاصطناعي بعد تدريب النموذج؟", o: ["اختيار النموذج", "تقييم النموذج", "تنظيف البيانات", "جمع البيانات"], a: 1, c: "الوحدة 11" },
+    { q: "أي من العوامل المهمة عند اختيار تطبيق أو نظام ذكاء اصطناعي مناسب؟", o: ["عدد صفحات الدليل المستخدم", "هدف المشروع، نوع البيانات، سهولة الاستخدام، الخصوصية", "تكلفة الكهرباء", "عدد الموظفين في الشركة"], a: 1, c: "الوحدة 11" },
+    { q: "أي من الأدوات التالية يُعد مثالاً على أدوات تدريب النماذج دون برمجة؟", o: ["Excel", "Teachable Machine", "PowerPoint", "Zoom"], a: 1, c: "الوحدة 11" },
+    { q: "ما الهدف من المتابعة والتحسين (Optimization & Monitoring) في نهاية المشروع؟", o: ["إيقاف النموذج عن العمل", "مراقبة أداء النموذج وتحديثه عند الحاجة", "تقليل صلاحيات المستخدم", "حذف البيانات القديمة فقط"], a: 1, c: "الوحدة 11" },
 
     // الوحدة 12
-    {q:"هدف مدن ذكية؟", o:["طاقة","جودة حياة","تقليل","بشر"], a:1, c:"الوحدة 12"},
-    {q:"مخرج تحول؟", o:["مباني","مدن ذكية","طرق","ورق"], a:1, c:"الوحدة 12"},
-    {q:"عنصر رؤية؟", o:["مركبات","نقل مستدام","كاميرات","طاقة"], a:1, c:"الوحدة 12"},
-    {q:"بنية تحتية؟", o:["أنظمة متصلة","تراب","أسواق","مباني"], a:0, c:"الوحدة 12"},
-    {q:"إشارات ذكية؟", o:["زينة","تنظيم مرور","توقف","تعطيل"], a:1, c:"الوحدة 12"},
-    {q:"نقل مستدام؟", o:["إلغاء","تخطيط كفؤ","سائق","تقليل"], a:1, c:"الوحدة 12"},
-    {q:"أمن مدن؟", o:["عادية","بشر","تحليل فوري","مسح"], a:2, c:"الوحدة 12"},
-    {q:"أزمات؟", o:["تأخير","بطء","سرعة","إلغاء"], a:2, c:"الوحدة 12"},
-    {q:"كشف مخاطر؟", o:["يدوي","استشعار","ورق","انتظار"], a:1, c:"الوحدة 12"},
-    {q:"Sustainable Transport؟", o:["Smart","نقل مستدام","Safety","Crisis"], a:1, c:"الوحدة 12"},
+    { q: "ما الهدف الأساسي للمدن الذكية كما ورد في المحاضرة؟", o: ["زيادة الاستهلاك الطاقي", "تحسين جودة الحياة باستخدام التقنيات الحديثة", "تقليل استخدام الأنظمة الرقمية", "الاعتماد الكامل على الجهود البشرية"], a: 1, c: "الوحدة 12" },
+    { q: "من أبرز مخرجات التحول الرقمي التي تعتمد على الذكاء الاصطناعي:", o: ["المباني القديمة", "المدن الذكية", "شبكات الطرق التقليدية", "التطبيقات الورقية"], a: 1, c: "الوحدة 12" },
+    { q: "ما العنصر الذي يمثل جزءًا أساسيًا من رؤية المدن الذكية؟", o: ["زيادة عدد المركبات", "النقل المستدام وتقليل الازدحام", "تقليل استخدام كاميرات المراقبة", "الاعتماد على الطاقة الأحفورية"], a: 1, c: "الوحدة 12" },
+    { q: "من عناصر البنية التحتية الذكية كما ذكر المحاضر:", o: ["أنظمة المياه والطاقة والاتصالات والنقل المتصلة", "المسارات الترابية التقليدية", "الأسواق الشعبية", "المباني منخفضة التقنية فقط"], a: 0, c: "الوحدة 12" },
+    { q: "تستخدم الإشارات الضوئية الذكية في المدن الذكية من أجل:", o: ["تزيين الطرق", "تنظيم حركة المرور باستخدام تنبؤات الذكاء الاصطناعي", "زيادة زمن التوقف", "تعطيل الحركة عند الازدحام"], a: 1, c: "الوحدة 12" },
+    { q: "كيف تساهم أنظمة الذكاء الاصطناعي في النقل المستدام؟", o: ["بإلغاء خطط المسارات", "من خلال تحليل بيانات التنقل وتخطيط المسارات بكفاءة", "عبر الاعتماد فقط على السائق البشري", "بتقليل الاعتماد على التقنيات الحديثة"], a: 1, c: "الوحدة 12" },
+    { q: "تعتمد أنظمة الأمن في المدن الذكية على:", o: ["كاميرات عادية غير مترابطة", "ذكاء بشري فقط", "مراقبة ذكية تعتمد على تحليل الصور والفيديو في الزمن الحقيقي", "مسح يدوي للمواقع"], a: 2, c: "الوحدة 12" },
+    { q: "ما أحد فوائد استخدام الذكاء الاصطناعي في إدارة الأزمات؟", o: ["تأخير إرسال فرق الطوارئ", "توزيع الموارد ببطء", "التفاعل السريع باستخدام التحليل الفوري", "إلغاء استخدام أجهزة الاستشعار"], a: 2, c: "الوحدة 12" },
+    { q: "من تقنيات المدن الذكية للكشف المبكر عن المخاطر:", o: ["الإنذار اليدوي فقط", "الاستشعار المتقدم", "الاعتماد على البلاغات الورقية", "الانتظار حتى وقوع الكارثة"], a: 1, c: "الوحدة 12" },
+    { q: "المصطلح الإنجليزي لمفهوم 'النقل المستدام' هو:", o: ["Smart Transport", "Sustainable Transport", "Safety Transport", "Crisis Transport"], a: 1, c: "الوحدة 12" },
 
     // الوحدة 13
-    {q:"فكرة مجتمعية؟", o:["أداة","قوة مؤثرة","ترفيه","لا تأثير"], a:1, c:"الوحدة 13"},
-    {q:"مساهمة؟", o:["تعقيد","تسهيل وصول","تقليل","إلغاء"], a:1, c:"الوحدة 13"},
-    {q:"تغيير حياة؟", o:["تعطيل","صعوبة","تحسين","تقليل"], a:2, c:"الوحدة 13"},
-    {q:"تحدي اجتماعي؟", o:["روابط","اعتماد زائد","تواصل","اختفاء"], a:1, c:"الوحدة 13"},
-    {q:"أثر عمل؟", o:["يدوي","أتمتة","مهارات أقل","منع"], a:1, c:"الوحدة 13"},
-    {q:"وظيفة جديدة؟", o:["طباعة","مكان","مطور أنظمة","صحف"], a:2, c:"الوحدة 13"},
-    {q:"مهارة؟", o:["زراعة","رقمية","بدنية","حفظ"], a:1, c:"الوحدة 13"},
-    {q:"تكيف؟", o:["اكتفاء","قديم","تدريب مستمر","تجاهل"], a:2, c:"الوحدة 13"},
-    {q:"هدف فصل؟", o:["إلغاء","فهم تأثير","إحلال","منع"], a:1, c:"الوحدة 13"},
-    {q:"Automation؟", o:["Digital","أتمتة","Intel","Mechanism"], a:1, c:"الوحدة 13"},
+    { q: "ما الفكرة الأساسية التي طرحها المحاضر في مقدمة الوحدة؟", o: ["الذكاء الاصطناعي مجرد أداة بسيطة", "الذكاء الاصطناعي أصبح قوة مؤثرة في جميع جوانب الحياة", "الذكاء الاصطناعي يستخدم فقط في الترفيه", "لا تأثير للذكاء الاصطناعي على المجتمع"], a: 1, c: "الوحدة 13" },
+    { q: "يساهم الذكاء الاصطناعي في المجتمع من خلال:", o: ["زيادة التعقيد في الوصول للخدمات", "تسهيل الوصول إلى التعليم والرعاية الصحية", "تقليل دقة التوصيات", "إلغاء دور البشر في اتخاذ القرار"], a: 1, c: "الوحدة 13" },
+    { q: "من التغييرات التي أحدثها الذكاء الاصطناعي في حياة الناس:", o: ["تعطيل العادات اليومية", "صعوبة اتخاذ القرارات", "تحسين أساليب العيش من خلال التحليلات الذكية", "التقليل من أهمية المهارات الرقمية"], a: 2, c: "الوحدة 13" },
+    { q: "من التحديات الاجتماعية التي ذكرها المحاضر:", o: ["زيادة الروابط الاجتماعية", "الاعتماد الزائد على الأنظمة الذكية", "زيادة فرص التواصل الحقيقي", "اختفاء التكنولوجيا من الحياة اليومية"], a: 1, c: "الوحدة 13" },
+    { q: "يؤثر الذكاء الاصطناعي على سوق العمل من خلال:", o: ["زيادة الوظائف اليدوية التقليدية", "أتمتة العديد من الوظائف", "التقليل من أهمية المهارات الرقمية", "منع ظهور وظائف جديدة"], a: 1, c: "الوحدة 13" },
+    { q: "من الوظائف الجديدة التي تظهر نتيجة انتشار الذكاء الاصطناعي:", o: ["الطباعة اليدوية", "تحديد موقع المنتجات داخل المتاجر", "تحليل البيانات وتطوير الأنظمة", "بيع الصحف الورقية"], a: 2, c: "الوحدة 13" },
+    { q: "ما المهارات المطلوبة لمواكبة التغير في سوق العمل؟", o: ["مهارات الزراعة التقليدية", "المهارات الرقمية الحديثة", "مهارات بدنية فقط", "حفظ المعلومات دون تطبيق"], a: 1, c: "الوحدة 13" },
+    { q: "من أهم وسائل التكيف مع سوق العمل الجديد:", o: ["الاكتفاء بالمهارات الحالية", "الاعتماد على الخبرة القديمة فقط", "إعادة التدريب والتعليم المستمر", "تجاهل التقنيات الجديدة"], a: 2, c: "الوحدة 13" },
+    { q: "أحد أهداف الفصل كما ورد هو:", o: ["إلغاء الدور المجتمعي للذكاء الاصطناعي", "فهم تأثير الذكاء الاصطناعي على الحياة الاجتماعية", "إحلال التقنية مكان الإنسان بالكامل", "منع استخدام الذكاء الاصطناعي في سوق العمل"], a: 1, c: "الوحدة 13" },
+    { q: "المصطلح الإنجليزي لكلمة 'الأتمتة' كما ورد في المصطلحات هو:", o: ["Digitalization", "Automation", "Intelligence", "Mechanism"], a: 1, c: "الوحدة 13" },
 
     // الوحدة 14
-    {q:"اهتمام أخلاقي؟", o:["قلة","انتشار وتأثير","لا ضوابط","إيقاف"], a:1, c:"الوحدة 14"},
-    {q:"قضية رئيسية؟", o:["تطبيقات","عدالة وخصوصية","حجم","سرعة"], a:1, c:"الوحدة 14"},
-    {q:"هدف حوكمة؟", o:["تقليل","تنظيم","منع","تعقيد"], a:1, c:"الوحدة 14"},
-    {q:"مبدأ حوكمة؟", o:["إخفاء","شفافية","جمع","تجاهل"], a:1, c:"الوحدة 14"},
-    {q:"تحدي أخلاقي؟", o:["بيانات قليلة","بيانات حساسة","بطء","تأخر"], a:1, c:"الوحدة 14"},
-    {q:"مسؤولية؟", o:["سرعة","من المسؤول؟","واجهة","تكلفة"], a:1, c:"الوحدة 14"},
-    {q:"تنظيم جيد؟", o:["منع","حماية","تعقيد","تقليل"], a:1, c:"الوحدة 14"},
-    {q:"مستقبل؟", o:["تقليل","قابل للتفسير","إلغاء","غير شفاف"], a:1, c:"الوحدة 14"},
-    {q:"نتيجة التزام؟", o:["تقليل","تعزيز ثقة","تعطيل","إبطاء"], a:1, c:"الوحدة 14"},
-    {q:"Transparency؟", o:["Equality","شفافية","Ethics","Trust"], a:1, c:"الوحدة 14"},
+    { q: "ما السبب الأساسي لزيادة الاهتمام بأخلاقيات الذكاء الاصطناعي؟", o: ["قلة استخدام الذكاء الاصطناعي في المجتمع", "الانتشار الواسع للذكاء الاصطناعي وتأثيره على مختلف جوانب الحياة", "أن الأنظمة الذكية لا تحتاج إلى ضوابط", "رغبة المستخدمين في إيقاف التقنية"], a: 1, c: "الوحدة 14" },
+    { q: "أي من القضايا الأخلاقية التالية تعد محورًا رئيسيًا في نقاشات الذكاء الاصطناعي؟", o: ["زيادة عدد التطبيقات", "العدالة والخصوصية والمسؤولية", "حجم البيانات فقط", "سرعة الأجهزة الحديثة"], a: 1, c: "الوحدة 14" },
+    { q: "ما الهدف من وجود حوكمة وتشريعات في مجال الذكاء الاصطناعي؟", o: ["تقليل استخدام التقنية", "تنظيم استخدام الأنظمة الذكية وضمان الشفافية والعدالة", "منع تطوير الأنظمة الذكية", "زيادة التعقيد على المطورين"], a: 1, c: "الوحدة 14" },
+    { q: "أي من المبادئ التي يجب أن تضمنها حوكمة الذكاء الاصطناعي؟", o: ["إخفاء طرق اتخاذ القرار", "الشفافية وتقليل التحيز", "زيادة جمع البيانات دون ضوابط", "تجاهل حقوق المستخدم"], a: 1, c: "الوحدة 14" },
+    { q: "ما أحد التحديات الأخلاقية المتعلقة بالذكاء الاصطناعي كما ورد في المحاضرة؟", o: ["قلة توفر البيانات", "جمع الأنظمة الذكية لبيانات حساسة عن المستخدمين", "تطور الأجهزة ببطء", "تأخر الاستجابة التقنية"], a: 1, c: "الوحدة 14" },
+    { q: "أي من الأسئلة الأخلاقية التي تطرح حول مسؤولية الأنظمة الذكية؟", o: ["من يحدد سرعة الإنترنت؟", "من يتحمل المسؤولية عند اتخاذ النظام قرارًا خاطئًا؟", "من يصمم واجهة النظام؟", "من يدفع تكلفة الخادم؟"], a: 1, c: "الوحدة 14" },
+    { q: "تشمل التنظيمات الجيدة للذكاء الاصطناعي:", o: ["منع استخدام الذكاء الاصطناعي تماما", "ضمان عدم التمييز وحماية البيانات ومنع الانتهاكات", "زيادة التعقيد على المستخدمين", "تقليل الشفافية لمنع الوصول للمعلومات"], a: 1, c: "الوحدة 14" },
+    { q: "ما الاتجاه المستقبلي المتوقع في تطوير الذكاء الاصطناعي؟", o: ["تقليل الاهتمام بالأخلاقيات", "بناء أنظمة قابلة للتفسير وتحترم القيم البشرية", "إلغاء التشريعات", "الاعتماد على قرارات غير شفافة"], a: 1, c: "الوحدة 14" },
+    { q: "الالتزام بالأخلاقيات في الأنظمة الذكية يؤدي إلى:", o: ["تقليل الثقة المجتمعية", "تعزيز الثقة المجتمعية وتحسين جودة القرارات", "تعطيل الأنظمة التكنولوجية", "إبطاء عملية التطوير بشكل كامل"], a: 1, c: "الوحدة 14" },
+    { q: "المصطلح الإنجليزي لمفهوم 'الشفافية' كما ورد في المصطلحات هو:", o: ["Equality", "Transparency", "Ethics", "Trust"], a: 1, c: "الوحدة 14" },
 
-    // الواجبات (الصواب والخطأ)
-    {q:"لا يمكن لـ AI التعرف على الصوت بلا برمجة", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"أداة تدريب صور سهلة؟", o:["لغة","Teachable Machine","Excel","Notepad"], a:1, c:"واجبات"},
-    {q:"مفهوم فهم الصور؟", o:["رؤية حاسوبية","NLP","بيانات","صوت"], a:0, c:"واجبات"},
-    {q:"أدوات مرئية لبناء نماذج متاحة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"أدوات مرئية للمحترفين فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"توليدي ينتج نص؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"توليدي قواعد ثابتة؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"AI يفهم لغة بلا خوارزمية؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"شات بوت خدمة عملاء؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"NLP لا تستخدم ترجمة؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"فهم السياق جزء من التحليل؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"تقنية تحليل لغة؟", o:["NLP","CV","IOT","DB"], a:0, c:"واجبات"},
-    {q:"تطبيق تفاعل نصي؟", o:["دردشة","رسام","كاميرا","ساعة"], a:0, c:"واجبات"},
-    {q:"رؤية حاسوبية تحلل صور؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"AI ترجمة وتشخيص؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"استراتيجية المملكة 2025؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"مصطلح AI 1956؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"AI لا علاقة ببيانات ضخمة؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"قطاع استراتيجية المملكة؟", o:["زراعة","تعليم وصحة","سياحة","فضاء"], a:1, c:"واجبات"},
-    {q:"أول اختبار تفكير؟", o:["تورينغ","نيوتن","اينشتاين","بيل"], a:0, c:"واجبات"},
-    {q:"بيانات ومعلومات نفس الشيء؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"تنظيم بيانات يساعد؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"جداول عمليات بسيطة فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"AI يحتاج بيانات تدريب؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"فرق بيانات معلومات؟", o:["معلومات تحليل","بيانات تحليل","لا فرق","عكس"], a:0, c:"واجبات"},
-    {q:"أداة إدخال بيانات؟", o:["جداول","رسام","فيديو","مفكرة"], a:0, c:"واجبات"},
-    {q:"مشكلة أمر غير واضح؟", o:["غير دقيقة","دقيقة","لا استجابة","سرعة"], a:0, c:"واجبات"},
-    {q:"أمر للشرح؟", o:["استفهامي","وصفي","توجيهي","إبداعي"], a:0, c:"واجبات"},
-    {q:"أمر غامض دقيق؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"AI في نقل؟", o:["مركبات ذاتية","عربة","دراجة","مشى"], a:0, c:"واجبات"},
-    {q:"تحديد هدف بالأمر؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"أنواع أوامر صحيحة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"ChatGPT صور فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"تخصيص تعليمي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"استخدام تعليمي؟", o:["تخصيص","إلغاء","منع","رسوم"], a:0, c:"واجبات"},
-    {q:"AI صناعة فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"صياغة لا تؤثر؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"مبدأ توليدي؟", o:["تعلم عميق","قواعد","يدوي","جداول"], a:0, c:"واجبات"},
-    {q:"DALL-E استخدام؟", o:["صور","نصوص","صوت","فيديو"], a:0, c:"واجبات"},
-    {q:"خطر توليدي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"تدريب مهني؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"تعلم ذاتي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"AI لا يستخدم تعليم؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"تخصيص ترفيهي؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"AI لا يولد أفكار؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"أداة صور من وصف؟", o:["DALL-E","Excel","Word","Teams"], a:0, c:"واجبات"},
-    {q:"ذاتية قيادة قرارات؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"AI تعليم فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"AI يقلل ازدحام؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"فتاوى روبوتات؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"كاميرات حج؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"روبوتات جراحة لا تستخدم؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"استشعار أمان؟", o:["كشف مبكر","زيادة","تجاهل","لا"], a:0, c:"واجبات"},
-    {q:"AI يقلل تعليم مستمر؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"دعم كبار السن؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"تحدي خصوصية؟", o:["ضعف","أمان","تحسن","لا"], a:0, c:"واجبات"},
-    {q:"وظائف جديدة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"Runway ML نصي فقط؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"اختيار أداة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"مرحلة قبل النشر؟", o:["تقييم","حذف","جمع","لا"], a:0, c:"واجبات"},
-    {q:"دورة حياة تبدأ بتقييم؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"AI لا تأثير اجتماعي؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"أداة بلا كود؟", o:["Teachable Machine","C++","Java","Python"], a:0, c:"واجبات"},
-    {q:"TM لا خبرة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"توصية ترفيه؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"نقل مستدام لا بيانات؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"بنية ذكية انبعاثات؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"مهارة مستقبل؟", o:["رقمية","زراعة","حياكة","صيد"], a:0, c:"واجبات"},
-    {q:"AI لا أخلاقيات؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"تحدي خصوصية؟", o:["حساسة","سرعة","دقة","لون"], a:0, c:"واجبات"},
-    {q:"قوانين ثقة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"أنظمة لا قانون؟", o:["صواب","خطأ"], a:1, c:"واجبات"},
-    {q:"شفافية حوكمة؟", o:["صواب","خطأ"], a:0, c:"واجبات"},
-    {q:"هدف حوكمة؟", o:["مسؤول","منع","تعقيد","سرية"], a:0, c:"واجبات"}
+    // --- أسئلة الواجبات (True/False + Misc) ---
+    { q: "لا يمكن للذكاء الاصطناعي أن يتعرف على الصوت بدون برمجة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "ما الأداة التي تستخدم لتدريب نموذج على الصور أو الأصوات بسهولة؟", o: ["لغة التعليم المبسطة", "Excel", "Notepad", "Paint"], a: 0, c: "واجبات" },
+    { q: "ما المفهوم الذي يسمح للذكاء الاصطناعي بفهم محتوى الصورة؟", o: ["الرؤية الحاسوبية", "NLP", "البيانات", "الصوت"], a: 0, c: "واجبات" },
+    { q: "يمكن استخدام أدوات مرئية لبناء نماذج ذكاء دون كتابة كود", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "أدوات الذكاء الاصطناعي المرئية مخصصة فقط للمحترفين", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "يمكن استخدام الذكاء الاصطناعي التوليدي لإنتاج محتوى نصي وإبداعي", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "الذكاء الاصطناعي التوليدي يعتمد على قواعد ثابتة مبرمجة يدويا", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "الذكاء الاصطناعي يفهم اللغة بدون خوارزميات", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "تستخدم أدوات الدردشة الآلية في خدمة العملاء", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "معالجة اللغة الطبيعية لا تستخدم في الترجمة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "يعد فهم السياق جزءا من عملية تحليل اللغة", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "ما اسم التقنية التي تستخدم لتحليل اللغة البشرية؟", o: ["معالجة اللغة الطبيعية", "CV", "ML", "DL"], a: 0, c: "واجبات" },
+    { q: "ما التطبيق الذي يعتمد على التفاعل النصي مع المستخدم؟", o: ["أداة الدردشة الآلية", "الرسام", "الكاميرا", "الساعة"], a: 0, c: "واجبات" },
+    { q: "الرؤية الحاسوبية تعتمد على تحليل الصور", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "من استخدامات الذكاء الاصطناعي الترجمة الفورية وتشخيص الأمراض", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "استراتيجية المملكة في الذكاء الاصطناعي تهدف إلى عام 2025", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "استخدم مصطلح الذكاء الاصطناعي لأول مرة في مؤتمر دارتموث عام 1956", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "الذكاء الاصطناعي لا علاقة له بالبيانات الضخمة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "ما القطاع الذي تهدف المملكة للتركيز عليه ضمن استراتيجيتها في الذكاء الاصطناعي؟", o: ["الزراعة فقط", "التعليم والصحة والطاقة", "السياحة فقط", "الفضاء"], a: 1, c: "واجبات" },
+    { q: "من هو أول من طرح اختبارًا لقياس قدرة الآلة على التفكير ؟", o: ["الان تورينغ", "نيوتن", "اينشتاين", "بيل غيتس"], a: 0, c: "واجبات" },
+    { q: "البيانات والمعلومات هما نفس الشيء تماما", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "تنظيم البيانات يساعد في تحليلها بدقة", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "برنامج الجداول يستخدم فقط في العمليات الحسابية البسيطة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "يحتاج الذكاء الاصطناعي إلى بيانات لتدريب النماذج الذكية", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "ما الفرق الأساسي بين البيانات والمعلومات؟", o: ["المعلومات تحليل للبيانات", "البيانات تحليل", "لا فرق", "عكس بعض"], a: 0, c: "واجبات" },
+    { q: "أي من الأدوات التالية تستخدم في إدخال وتنظيم البيانات؟", o: ["برنامج الجداول الحسابية", "الرسام", "مشغل الفيديو", "المفكرة"], a: 0, c: "واجبات" },
+    { q: "ما المشكلة الناتجة عن إعطاء أمر غير واضح؟", o: ["استجابة غير دقيقة", "استجابة دقيقة", "لا استجابة", "سرعة عالية"], a: 0, c: "واجبات" },
+    { q: "ما النوع من الأوامر الذي يستخدم للحصول على شرح أو تعريف؟", o: ["استفهامي", "وصفي", "توجيهي", "إبداعي"], a: 0, c: "واجبات" },
+    { q: "الأمر الغامض يعطي نتائج دقيقة دائماً", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "أي من الآتي يعتبر تطبيقا للذكاء الاصطناعي في النقل؟", o: ["المركبات ذاتية القيادة", "العربة", "الدراجة", "المشي"], a: 0, c: "واجبات" },
+    { q: "يجب تحديد الهدف عند كتابة الأمر التوجيهي", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "الأوامر التوجيهية يمكن أن تكون وصفية أو توجيهية أو استفهامية", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "تستخدم لتوليد صور رقمية فقط ChatGPT أداة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "يمكن للذكاء الاصطناعي تخصيص المحتوى التعليمي حسب مستوى الطالب", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "ما الاستخدام الشائع للذكاء الاصطناعي في التعليم؟", o: ["تخصيص المحتوى", "إلغاء المدارس", "منع الطلاب", "زيادة الرسوم"], a: 0, c: "واجبات" },
+    { q: "تستخدم أدوات الذكاء الاصطناعي فقط في الصناعة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "صياغة الأوامر لا تؤثر على جودة المخرجات", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "ما المبدأ الذي يعتمد عليه الذكاء الاصطناعي التوليدي؟", o: ["التعلم العميق", "القواعد الثابتة", "البرمجة اليدوية", "الجداول"], a: 0, c: "واجبات" },
+    { q: "DALL-E ما هو الاستخدام الأساسي لأداة", o: ["توليد الصور", "النصوص", "الصوت", "الفيديو"], a: 0, c: "واجبات" },
+    { q: "من مخاطر الذكاء الاصطناعي التوليدي إنتاج معلومات غير دقيقة", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "من فوائد أدوات الذكاء الاصطناعي في التدريب المهني : دعم التعلم السريع", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "يساعد الذكاء الاصطناعي على التعلم الذاتي المستمر", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "الذكاء الاصطناعي لا يستخدم في التعليم", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "من الفائدة من استخدام الذكاء الاصطناعي في الترفيه : تخصيص التجربة الترفيهية", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "لا يمكن للذكاء الاصطناعي أن يساهم في توليد أفكار جديدة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "أي أداة تستخدم لتوليد صور من أوصاف؟", o: ["DALL-E", "Excel", "Word", "Teams"], a: 0, c: "واجبات" },
+    { q: "المركبات ذاتية القيادة تعتمد على الذكاء الاصطناعي في اتخاذ قرارات القيادة", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "يستخدم الذكاء الاصطناعي فقط في قطاع التعليم", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "لا يمكن استخدام الذكاء الاصطناعي في تقليل الازدحام المروري", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "أحد استخدامات الذكاء الاصطناعي في الحج والعمرة هو تقديم الفتاوى عبر روبوتات", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "تستخدم الكاميرات الذكية في تحليل حركة الحشود خلال موسم الحج", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "الروبوتات الذكية لا تستخدم في الجراحة", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "كيف تساهم تقنيات الاستشعار في الأمان؟", o: ["بالكشف المبكر عن المخاطر", "زيادة المخاطر", "تجاهل المخاطر", "لا تساهم"], a: 0, c: "واجبات" },
+    { q: "الذكاء الاصطناعي يقلل من أهمية التعليم المستمر", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "يمكن للذكاء الاصطناعي دعم كبار السن في حياتهم اليومية", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "أحد التحديات الناتجة عن استخدام الذكاء الاصطناعي في المجتمع هو ضعف الخصوصية", o: ["ضعف الخصوصية", "زيادة الأمان", "تحسن العلاقات", "لا شيء"], a: 0, c: "واجبات" },
+    { q: "سوق العمل يتأثر بظهور وظائف جديدة بفضل الذكاء الاصطناعي", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "تستخدم في تحليل البيانات النصية فقط Runway ML", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "يجب اختيار الأداة بناءً على نوع البيانات المستخدمة", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "ما المرحلة التي تسبق نشر النموذج؟", o: ["تقييم النموذج", "حذف النموذج", "جمع البيانات", "لا شيء"], a: 0, c: "واجبات" },
+    { q: "تبدأ دورة حياة مشروع الذكاء الاصطناعي بتقييم النموذج", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "الذكاء الاصطناعي ليس له تأثير اجتماعي مباشر", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "ما الأداة المناسبة لتدريب نموذج دون برمجة؟", o: ["Teachable Machine", "C++", "Java", "Python"], a: 0, c: "واجبات" },
+    { q: "لا تتطلب خبرة في البرمجة Teachable Machine", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "توصية المحتوى من تطبيقات الذكاء الاصطناعي في الترفيه", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "النقل المستدام لا يعتمد على تحليل البيانات", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "تساهم البنية التحتية الذكية في تقليل الانبعاثات", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "ما المهارة الضرورية لسوق العمل المستقبلي؟", o: ["المهارات الرقمية", "الزراعة", "الحياكة", "الصيد"], a: 0, c: "واجبات" },
+    { q: "الذكاء الاصطناعي لا يثير قضايا أخلاقية", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "ما التحدي الأخلاقي المرتبط بالخصوصية؟", o: ["جمع معلومات حساسة", "سرعة الانترنت", "دقة البيانات", "لون الشاشة"], a: 0, c: "واجبات" },
+    { q: "القوانين الأخلاقية تعزز الثقة في الذكاء الاصطناعي", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "الأنظمة الذكية لا تحتاج إلى تنظيم قانوني", o: ["صواب", "خطأ"], a: 1, c: "واجبات" },
+    { q: "الشفافية من المبادئ المهمة في الحوكمة", o: ["صواب", "خطأ"], a: 0, c: "واجبات" },
+    { q: "ما أحد أهداف الحوكمة في الذكاء الاصطناعي؟", o: ["ضبط الاستخدام المسؤول", "المنع", "التعقيد", "السرية"], a: 0, c: "واجبات" }
 ];
 
-// --- APP LOGIC ---
+// --- منطق البرنامج ---
 const app = {
-    state: { questions: [], curr: 0, score: 0, timer: null, timeLeft: 30, streak: 0, difficulty: 30, powerUps: { '5050': 2, 'time': 2, 'skip': 2 } },
+    state: { questions: [], curr: 0, score: 0 },
+    els: {
+        slider: document.getElementById('q-slider'),
+        val: document.getElementById('q-val'),
+        totalDB: document.getElementById('total-db'),
+        screenStart: document.getElementById('start-screen'),
+        screenQuiz: document.getElementById('quiz-screen'),
+        screenResult: document.getElementById('result-screen'),
+        score: document.getElementById('score'),
+        curr: document.getElementById('curr'),
+        total: document.getElementById('total'),
+        cat: document.getElementById('cat'),
+        text: document.getElementById('q-text'),
+        opts: document.getElementById('options'),
+        fb: document.getElementById('feedback'),
+        fbHead: document.getElementById('fb-head'),
+        fbInfo: document.getElementById('fb-info'),
+        finalScore: document.getElementById('final-score'),
+        finalMsg: document.getElementById('final-msg')
+    },
     
     init() {
-        // Elements
-        this.el = {
-            slider: document.getElementById('range-q'),
-            val: document.getElementById('val-q'),
-            total: document.getElementById('total-db'),
-            sStart: document.getElementById('screen-start'),
-            sQuiz: document.getElementById('screen-quiz'),
-            sRes: document.getElementById('screen-result'),
-            timerTxt: document.getElementById('timer-txt'),
-            timerUi: document.getElementById('timer-ui'),
-            score: document.getElementById('score-txt'),
-            streak: document.getElementById('streak-txt'),
-            qTxt: document.getElementById('q-txt'),
-            opts: document.getElementById('opts-grid'),
-            cat: document.getElementById('cat-txt'),
-            fb: document.getElementById('feedback'),
-            fbTitle: document.getElementById('fb-title'),
-            fbMsg: document.getElementById('fb-msg'),
-            finScore: document.getElementById('fin-score'),
-            finAcc: document.getElementById('fin-acc'),
-            finMsg: document.getElementById('fin-msg'),
-            badges: document.getElementById('badges-container'),
-            pus: { '5050': document.getElementById('c-5050'), 'time': document.getElementById('c-time'), 'skip': document.getElementById('c-skip') }
-        };
-
-        // Particles
-        this.initParticles();
-
-        // Setup
-        this.el.total.innerText = db.length;
-        this.el.slider.max = db.length;
-        this.el.slider.oninput = (e) => this.el.val.innerText = e.target.value;
+        this.els.slider.max = db.length;
+        this.els.totalDB.innerText = db.length;
+        this.els.slider.oninput = (e) => this.els.val.innerText = e.target.value;
     },
 
-    setDifficulty(mode) {
-        this.state.difficulty = mode === 'easy' ? 45 : 15;
-        // Visual feedback on button press could be added here
-        alert(`تم اختيار الوضع: ${mode === 'easy' ? 'سهل (45ث)' : 'صعب (15ث)'}`);
+    shuffle(arr) {
+        return arr.sort(() => Math.random() - 0.5);
     },
-
-    shuffle(arr) { return arr.sort(() => Math.random() - 0.5); },
 
     start() {
-        const n = parseInt(this.el.slider.value);
-        this.state.questions = this.shuffle([...db]).slice(0, n);
+        const count = parseInt(this.els.slider.value);
+        this.state.questions = this.shuffle([...db]).slice(0, count);
         this.state.curr = 0;
         this.state.score = 0;
-        this.state.streak = 0;
-        this.state.powerUps = { '5050': 2, 'time': 2, 'skip': 2 };
-        this.updatePUs();
-
-        this.el.sStart.classList.add('hidden');
-        this.el.sRes.classList.add('hidden');
-        this.el.sQuiz.classList.remove('hidden');
-        this.el.score.innerText = 0;
-        this.el.streak.innerText = 0;
-
+        
+        this.els.screenStart.classList.add('hidden');
+        this.els.screenResult.classList.add('hidden');
+        this.els.screenQuiz.classList.remove('hidden');
         this.loadQ();
     },
 
     loadQ() {
         const q = this.state.questions[this.state.curr];
-        this.el.qTxt.innerText = q.q;
-        this.el.cat.innerText = q.c;
-        this.el.fb.classList.remove('show');
-        this.el.opts.innerHTML = '';
-        this.el.opts.style.pointerEvents = 'auto';
+        this.els.score.innerText = this.state.score;
+        this.els.curr.innerText = this.state.curr + 1;
+        this.els.total.innerText = this.state.questions.length;
+        this.els.cat.innerText = q.c;
+        this.els.text.innerText = q.q;
+        this.els.fb.style.display = 'none';
+        this.els.opts.innerHTML = '';
 
-        // Shuffle Options
-        let opts = q.o.map((txt, i) => ({ txt, isCorrect: i === q.a }));
-        opts = this.shuffle(opts);
+        // خلط الخيارات
+        let options = q.o.map((txt, i) => ({ txt, isCorrect: i === q.a }));
+        options = this.shuffle(options);
 
-        opts.forEach(o => {
+        options.forEach(opt => {
             const btn = document.createElement('div');
-            btn.className = 'opt-card';
-            btn.innerText = o.txt;
-            btn.onclick = () => this.check(o.isCorrect, btn, q);
-            this.el.opts.appendChild(btn);
+            btn.className = 'opt-btn';
+            btn.innerText = opt.txt;
+            btn.onclick = () => this.check(opt.isCorrect, btn, q);
+            this.els.opts.appendChild(btn);
         });
-
-        this.resetTimer();
-    },
-
-    resetTimer() {
-        clearInterval(this.state.timer);
-        this.state.timeLeft = this.state.difficulty;
-        this.updateTimerUI();
-        this.el.timerUi.classList.remove('pulse-timer');
-
-        this.state.timer = setInterval(() => {
-            this.state.timeLeft--;
-            this.updateTimerUI();
-            
-            if (this.state.timeLeft <= 5) this.el.timerUi.classList.add('pulse-timer');
-            
-            if (this.state.timeLeft <= 0) {
-                clearInterval(this.state.timer);
-                this.timeOut();
-            }
-        }, 1000);
-    },
-
-    updateTimerUI() {
-        this.el.timerTxt.innerText = this.state.timeLeft;
-        const percent = (this.state.timeLeft / this.state.difficulty) * 100;
-        this.el.timerUi.style.background = `conic-gradient(var(--primary) ${percent * 3.6}deg, #e2e8f0 0deg)`;
     },
 
     check(isCorrect, btn, qData) {
-        clearInterval(this.state.timer);
-        this.el.opts.style.pointerEvents = 'none';
-        
-        if (isCorrect) {
+        document.querySelectorAll('.opt-btn').forEach(b => b.style.pointerEvents = 'none');
+        this.els.fb.style.display = 'block';
+
+        if(isCorrect) {
             btn.classList.add('correct');
-            this.state.streak++;
-            const bonus = Math.ceil(this.state.streak / 3) * 5; // Multiplier
-            this.state.score += 10 + bonus + Math.floor(this.state.timeLeft / 2);
-            this.triggerConfetti(btn);
-            this.showFeedback(true);
+            this.state.score += 10;
+            this.els.score.innerText = this.state.score;
+            this.els.fb.style.borderRightColor = 'var(--secondary)';
+            this.els.fbHead.innerText = "إجابة صحيحة! 🎉";
+            this.els.fbHead.style.color = "var(--secondary)";
         } else {
             btn.classList.add('wrong');
-            this.state.streak = 0;
             // Show correct
-            Array.from(this.el.opts.children).forEach(c => {
-                if(c.innerText === qData.o[qData.a]) c.classList.add('correct');
+            Array.from(this.els.opts.children).forEach(child => {
+                if(child.innerText === qData.o[qData.a]) child.classList.add('correct');
             });
-            this.showFeedback(false);
+            this.els.fb.style.borderRightColor = 'var(--danger)';
+            this.els.fbHead.innerText = "إجابة خاطئة 😔";
+            this.els.fbHead.style.color = "var(--danger)";
         }
         
-        this.el.score.innerText = this.state.score;
-        this.el.streak.innerText = this.state.streak;
-    },
-
-    timeOut() {
-        this.el.opts.style.pointerEvents = 'none';
-        this.state.streak = 0;
-        this.el.streak.innerText = 0;
-        this.showFeedback(false, "انتهى الوقت!");
-        
-        const q = this.state.questions[this.state.curr];
-        Array.from(this.el.opts.children).forEach(c => {
-            if(c.innerText === q.o[q.a]) c.classList.add('correct');
-        });
-    },
-
-    showFeedback(isCorrect, customMsg) {
-        const title = isCorrect ? "إجابة ممتازة! 🎉" : (customMsg || "إجابة خاطئة 😔");
-        const color = isCorrect ? "var(--success)" : "var(--danger)";
-        
-        this.el.fbTitle.innerText = title;
-        this.el.fbTitle.style.color = color;
-        this.el.fbMsg.innerText = isCorrect ? `Streak: ${this.state.streak}x` : "ركز في السؤال القادم!";
-        
-        this.el.fb.style.borderRightColor = color;
-        this.el.fb.classList.add('show');
+        this.els.fbInfo.innerText = `الإجابة الصحيحة هي: ${qData.o[qData.a]}`;
     },
 
     next() {
         this.state.curr++;
-        if (this.state.curr < this.state.questions.length) {
-            this.loadQ();
-        } else {
-            this.endGame();
-        }
+        if(this.state.curr < this.state.questions.length) this.loadQ();
+        else this.end();
     },
 
-    // Power-Ups Logic
-    usePowerUp(type) {
-        if (this.state.powerUps[type] <= 0) return;
-        
-        const q = this.state.questions[this.state.curr];
-        
-        if (type === '5050') {
-            const opts = Array.from(this.el.opts.children);
-            let removed = 0;
-            opts.forEach(o => {
-                if (o.innerText !== q.o[q.a] && removed < 2) { // Remove 2 wrong answers
-                    o.classList.add('hidden-opt');
-                    removed++;
-                }
-            });
-        } 
-        else if (type === 'time') {
-            this.state.timeLeft += 15;
-            this.updateTimerUI();
-        }
-        else if (type === 'skip') {
-            clearInterval(this.state.timer);
-            this.next();
-            // Manually reduce count because next() resets UI
-            this.state.powerUps[type]--; 
-            this.updatePUs();
-            return;
-        }
-
-        this.state.powerUps[type]--;
-        this.updatePUs();
-    },
-
-    updatePUs() {
-        this.el.pus['5050'].innerText = this.state.powerUps['5050'];
-        this.el.pus['time'].innerText = this.state.powerUps['time'];
-        this.el.pus['skip'].innerText = this.state.powerUps['skip'];
-        
-        document.getElementById('pu-5050').disabled = this.state.powerUps['5050'] <= 0;
-        document.getElementById('pu-time').disabled = this.state.powerUps['time'] <= 0;
-        document.getElementById('pu-skip').disabled = this.state.powerUps['skip'] <= 0;
-    },
-
-    endGame() {
-        this.el.sQuiz.classList.add('hidden');
-        this.el.sRes.classList.remove('hidden');
-        
-        this.el.finScore.innerText = this.state.score;
-        const acc = Math.round((this.state.score / (this.state.questions.length * 20)) * 100); // Rough accuracy based on max possible score
-        this.el.finAcc.innerText = (acc > 100 ? 100 : acc) + "%";
-        
-        let msg = "";
-        if (acc >= 90) msg = "أداء أسطوري! أنت خبير AI 🤖";
-        else if (acc >= 70) msg = "ممتاز! استمر في التعلم 📚";
-        else msg = "حاول مرة أخرى لتحسين مستواك 💪";
-        this.el.finMsg.innerText = msg;
-
-        // Generate Badges
-        this.genBadges(acc);
-    },
-
-    genBadges(acc) {
-        this.el.badges.innerHTML = '';
-        const badges = [
-            { icon: '⚡', name: 'سريع', cond: true }, // Placeholder logic
-            { icon: '🔥', name: 'مشعل', cond: this.state.streak >= 3 },
-            { icon: '🧠', name: 'عبقري', cond: acc >= 90 },
-            { icon: '📚', name: 'مثابر', cond: this.state.questions.length >= 20 }
-        ];
-
-        badges.forEach(b => {
-            const div = document.createElement('div');
-            div.className = `badge-item ${b.cond ? 'unlocked' : ''}`;
-            div.innerHTML = `<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div>`;
-            this.el.badges.appendChild(div);
-        });
-    },
-
-    // Visual Effects (Particles)
-    initParticles() {
-        const bg = document.getElementById('bg-particles');
-        for(let i=0; i<20; i++) {
-            const p = document.createElement('div');
-            p.className = 'particle';
-            p.style.left = Math.random() * 100 + '%';
-            p.style.width = p.style.height = (Math.random() * 20 + 5) + 'px';
-            p.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            p.style.animationDelay = (Math.random() * 5) + 's';
-            bg.appendChild(p);
-        }
-    },
-
-    triggerConfetti(btn) {
-        // Simple confetti burst effect could be added here
-        // For brevity in a single file, relying on CSS transitions
+    end() {
+        this.els.screenQuiz.classList.add('hidden');
+        this.els.screenResult.classList.remove('hidden');
+        this.els.finalScore.innerText = this.state.score;
+        const pct = (this.state.score / (this.state.questions.length * 10)) * 100;
+        this.els.finalMsg.innerText = pct >= 90 ? "أداء ممتاز! 🌟" : pct >= 70 ? "جيد جداً! 👍" : "حاول مرة أخرى 📚";
     }
 };
 
+window.startQuiz = () => app.start();
+window.nextQuestion = () => app.next();
 app.init();
 </script>
 </body>
